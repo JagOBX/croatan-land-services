@@ -56,7 +56,7 @@ const banned = [
 
 function walk(dir, files = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "public") continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full, files);
     else files.push(full);

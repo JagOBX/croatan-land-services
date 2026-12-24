@@ -19,8 +19,10 @@ npm start
 
 Then open `http://127.0.0.1:4173`.
 
-## Build check
+## Build
 
 ```bash
 npm run build
 ```
+
+This checks the site copy and writes the static files to `public/`.
