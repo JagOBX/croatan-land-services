@@ -24,17 +24,28 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--ink);
   color: var(--cream);
   font-family: "Barlow", "Segoe UI", sans-serif;
   font-size: 17px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.view[hidden] {
+  display: none !important;
 }
 
 img {
@@ -91,7 +102,8 @@ p {
 .skip {
   position: absolute;
   left: 12px;
-  top: -40px;
+  top: 0;
+  transform: translateY(-140%);
   background: var(--tan);
   color: var(--ink);
   padding: 8px 12px;
@@ -99,6 +111,7 @@ p {
 }
 
 .skip:focus {
+  transform: none;
   top: 12px;
 }
 
@@ -212,25 +225,31 @@ p {
 .nav {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 16px;
   margin-left: auto;
 }
 
 .nav a {
   color: var(--cream);
   font-family: "Oswald", sans-serif;
-  font-size: 0.92rem;
-  letter-spacing: 0.1em;
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 4px 0;
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
 }
 
 .nav a:hover,
-.nav a:focus-visible {
+.nav a:focus-visible,
+.nav a.active {
   color: var(--tan-2);
   text-decoration: none;
   border-bottom-color: var(--tan);
+}
+
+.nav a.active {
+  font-weight: 700;
 }
 
 .header-call {
@@ -402,18 +421,61 @@ p {
 }
 
 .section {
-  padding: 84px 0;
-  scroll-margin-top: 108px;
+  padding: 72px 0;
 }
 
-#estimate,
-#services,
-#about,
-#area,
-#faq,
-#process,
-#top {
-  scroll-margin-top: 108px;
+.view h1:focus {
+  outline: none;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.overview-card {
+  background: var(--white);
+  border: 1px solid #ddd4c4;
+  border-radius: 12px;
+  padding: 22px 20px 20px;
+  box-shadow: 0 10px 28px rgba(40, 32, 20, 0.06);
+}
+
+.overview-card h3 {
+  color: var(--text);
+}
+
+.overview-card p {
+  color: var(--text-soft);
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 4px;
+  color: #6d5834;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.service-card h2,
+.area-panel h2,
+.area-note h2,
+.cred-card h2,
+.worktypes h2 {
+  color: inherit;
+  font-size: 1.28rem;
+  letter-spacing: 0.04em;
 }
 
 .stone {
@@ -485,7 +547,8 @@ p {
 .area-panel h3,
 .area-note h3,
 .cred-card h3,
-.steps h3 {
+.steps h3,
+.overview-card h3 {
   color: inherit;
 }
 
@@ -640,6 +703,11 @@ p {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 22px;
+  color: var(--cream);
+}
+
+.stone .steps h3 {
+  color: var(--cream);
 }
 
 .steps span {
@@ -958,23 +1026,7 @@ p {
   outline-offset: 3px;
 }
 
-@media (max-width: 980px) {
-  .hero-grid,
-  .about-grid,
-  .estimate-grid,
-  .worktypes,
-  .area-layout,
-  .footer-grid,
-  .steps {
-    grid-template-columns: 1fr;
-  }
-
-  .service-grid,
-  .form-row,
-  .choice-grid {
-    grid-template-columns: 1fr;
-  }
-
+@media (max-width: 1120px) {
   .header-call {
     display: none;
   }
@@ -1008,12 +1060,42 @@ p {
     border-bottom: 1px solid var(--line);
   }
 
+  .nav a.active {
+    color: var(--tan-2);
+    background: rgba(197, 168, 117, 0.12);
+    padding-left: 12px;
+    border-bottom-color: var(--line);
+  }
+
   .header-inner {
     position: relative;
+  }
+}
+
+@media (max-width: 980px) {
+  .hero-grid,
+  .about-grid,
+  .estimate-grid,
+  .worktypes,
+  .area-layout,
+  .footer-grid,
+  .steps,
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-grid,
+  .form-row,
+  .choice-grid {
+    grid-template-columns: 1fr;
   }
 
   .hero-shots {
     max-width: 520px;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -1123,13 +1205,19 @@ p {
   }
 
   .cta-inner .hero-cta,
-  .hero-cta {
+  .hero-cta,
+  .home-actions {
     width: 100%;
   }
 
   .hero-cta .btn,
-  .cta-inner .btn {
+  .cta-inner .btn,
+  .home-actions .btn {
     width: 100%;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
   }
 }
 

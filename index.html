@@ -72,7 +72,7 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="Croatan Land Services home">
+      <a class="brand" href="#home" data-tab="home" aria-label="Croatan Land Services home">
         <img class="brand-logo brand-logo-full" src="images/logo-dark.png" alt="Croatan Land Services" width="980" height="616">
         <span class="brand-compact">
           <img src="images/logo-mark-dark.png" alt="" width="861" height="276">
@@ -83,10 +83,12 @@
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="Primary">
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#area">Service Area</a>
-        <a href="#estimate">Free Estimate</a>
+        <a href="#home" data-tab="home">Home</a>
+        <a href="#services" data-tab="services">Services</a>
+        <a href="#about" data-tab="about">About</a>
+        <a href="#area" data-tab="area">Service Area</a>
+        <a href="#faq" data-tab="faq">FAQ</a>
+        <a href="#estimate" data-tab="estimate">Free Estimate</a>
       </nav>
       <a class="btn btn-tan header-call" href="tel:+12522022264">Call (252) 202-2264</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
@@ -96,320 +98,382 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-photo" role="img" aria-label="Sunset over a coastal job site with heavy equipment and a live oak"></div>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Currituck County &amp; Outer Banks</p>
-          <h1>Land clearing &amp; site work done right. <em>The first time.</em></h1>
-          <p class="lede">Tree removal, grading, clearing, and demolition for homes, businesses, and job sites across Currituck County and the Outer Banks. Veteran owned, insured, and easy to reach.</p>
-          <div class="hero-cta">
-            <a class="btn btn-tan btn-lg" href="tel:+12522022264">Call (252) 202-2264</a>
-            <a class="btn btn-ghost btn-lg" href="#estimate">Request a Free Estimate</a>
+    <div class="view is-active" id="view-home" data-view="home">
+      <section class="hero">
+        <div class="hero-photo" role="img" aria-label="Sunset over a coastal job site with heavy equipment and a live oak"></div>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Currituck County &amp; Outer Banks</p>
+            <h1>Land clearing &amp; site work done right. <em>The first time.</em></h1>
+            <p class="lede">Tree removal, grading, clearing, and demolition for homes, businesses, and job sites across Currituck County and the Outer Banks. Veteran owned, insured, and easy to reach.</p>
+            <div class="hero-cta">
+              <a class="btn btn-tan btn-lg" href="tel:+12522022264">Call (252) 202-2264</a>
+              <a class="btn btn-ghost btn-lg" href="#estimate" data-tab="estimate">Request a Free Estimate</a>
+            </div>
+            <ul class="pills">
+              <li>Veteran Owned &amp; Insured</li>
+              <li>Residential &amp; Commercial</li>
+              <li>Subcontractor Work</li>
+            </ul>
           </div>
-          <ul class="pills">
-            <li>Veteran Owned &amp; Insured</li>
-            <li>Residential &amp; Commercial</li>
-            <li>Subcontractor Work</li>
-          </ul>
-        </div>
-        <div class="hero-shots" aria-hidden="true">
-          <figure class="shot shot-main">
-            <img src="images/excavator.jpg" alt="" width="349" height="490">
-          </figure>
-          <figure class="shot shot-side">
-            <img src="images/skid-steer.jpg" alt="" width="400" height="290">
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section stone" id="services">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">What we do</p>
-          <h2>Full land services, start to finish</h2>
-          <p class="lede">One local crew for the work that gets a property ready: trees, grade, brush, and teardown. Residential, commercial, and subcontractor jobs across Currituck County and the Outer Banks.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card">
-            <figure>
-              <img src="images/oak-sunset.jpg" alt="Live oak on a coastal ridge at sunset" width="620" height="195">
+          <div class="hero-shots" aria-hidden="true">
+            <figure class="shot shot-main">
+              <img src="images/excavator.jpg" alt="" width="349" height="490">
             </figure>
-            <div class="service-body">
+            <figure class="shot shot-side">
+              <img src="images/skid-steer.jpg" alt="" width="400" height="290">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section stone">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="eyebrow">What we do</p>
+            <h2>Tree work, grade, clearing, and teardown</h2>
+            <p class="lede">A local crew for the work that gets a property ready. Open Services for the full details, or send the job to Tyler for a free estimate.</p>
+          </div>
+          <div class="overview-grid">
+            <article class="overview-card">
               <p class="num">01</p>
               <h3>Tree Removal</h3>
-              <p>Safe felling, hazardous and storm-damaged tree removal, tight coastal lot access, and full cleanup.</p>
-            </div>
-          </article>
-          <article class="service-card">
-            <figure>
-              <img src="images/skid-steer.jpg" alt="Skid steer loader on a dirt work site" width="400" height="290">
-            </figure>
-            <div class="service-body">
+              <p>Hazardous and storm-damaged trees, tight coastal lots, and full cleanup.</p>
+              <a class="text-link" href="#services" data-tab="services">View services</a>
+            </article>
+            <article class="overview-card">
               <p class="num">02</p>
               <h3>Grading</h3>
-              <p>Lot leveling, pad and driveway prep, drainage grading, and finish grading built for coastal North Carolina soils.</p>
-            </div>
-          </article>
-          <article class="service-card">
-            <figure>
-              <img src="images/clearing-pines.jpg" alt="Pines and a skid steer on a wooded coastal lot" width="420" height="260">
-            </figure>
-            <div class="service-body">
+              <p>Lot leveling, pad and driveway prep, and finish grading for coastal soils.</p>
+              <a class="text-link" href="#services" data-tab="services">View services</a>
+            </article>
+            <article class="overview-card">
               <p class="num">03</p>
               <h3>Land Clearing</h3>
-              <p>Wooded lots, brush, undergrowth, and stump clearing to get residential and commercial sites build-ready.</p>
-            </div>
-          </article>
-          <article class="service-card">
-            <figure>
-              <img src="images/excavator.jpg" alt="Excavator working a dirt site at sunset" width="349" height="490">
-            </figure>
-            <div class="service-body">
+              <p>Brush, undergrowth, and stump clearing for residential and commercial sites.</p>
+              <a class="text-link" href="#services" data-tab="services">View services</a>
+            </article>
+            <article class="overview-card">
               <p class="num">04</p>
               <h3>Demolition</h3>
-              <p>Outbuildings, structures, concrete, and site teardown with thorough debris haul-away.</p>
-            </div>
-          </article>
+              <p>Outbuildings, structures, concrete, and site teardown with debris haul-away.</p>
+              <a class="text-link" href="#services" data-tab="services">View services</a>
+            </article>
+          </div>
+          <div class="home-actions">
+            <a class="btn btn-ink btn-lg" href="#services" data-tab="services">See All Services</a>
+            <a class="btn btn-tan btn-lg" href="#estimate" data-tab="estimate">Request a Free Estimate</a>
+          </div>
         </div>
+      </section>
 
-        <div class="worktypes">
+      <section class="cta-band">
+        <div class="wrap cta-inner">
           <div>
-            <p class="eyebrow">Who we work for</p>
-            <h3>Residential, commercial &amp; subcontractor work</h3>
-            <p>Homeowners, business owners, builders, general contractors, and developers who need a dependable site crew. Call Tyler and talk through the property, the access, and the schedule.</p>
+            <p class="eyebrow dark-eye">Ready when the lot is</p>
+            <h2>Call Tyler for tree work, grading, clearing, or demolition</h2>
+            <p>Veteran owned and insured. Currituck County and the Outer Banks.</p>
           </div>
-          <ul class="checks">
-            <li><strong>Residential.</strong> Lots, yards, driveways, and storm-damaged trees around the house.</li>
-            <li><strong>Commercial.</strong> Site prep, clearing, grading, and teardown for business properties.</li>
-            <li><strong>Subcontractor work.</strong> A local crew builders and GCs can call when the site needs to move.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section dark" id="about">
-      <div class="wrap about-grid">
-        <div>
-          <p class="eyebrow">About the crew</p>
-          <h2>A real local crew, not a call center</h2>
-          <p>Croatan Land Services is owned and operated by Tyler Smith. When you call, you talk with the owner who runs the work, not a dispatcher reading from a script.</p>
-          <p>Currituck County and the Outer Banks have their own conditions: flat coastal drainage, sandy and wet soils, and tight beach lots. The job has to fit the property. That means showing up when promised, giving a straight estimate, and leaving a clean job site.</p>
-          <ul class="checks light">
-            <li><strong>Straight estimates.</strong> You hear what the work involves and what it costs before the machines start.</li>
-            <li><strong>Coastal lots.</strong> Tight access, sandy ground, and wet spots are part of working this stretch of coast.</li>
-            <li><strong>Site equipment.</strong> Skid steer and excavator work for trees, grade, clearing, and teardown.</li>
-            <li><strong>Clean job sites.</strong> Debris gets hauled, the work area gets cleaned up, and the property is left ready for the next step.</li>
-          </ul>
-        </div>
-        <aside class="cred-card">
-          <img src="images/logo-light.png" alt="Croatan Land Services logo" width="980" height="616">
-          <p class="num">Owner &amp; credentials</p>
-          <h3>Tyler Smith</h3>
-          <ul class="checks">
-            <li><strong>Veteran Owned &amp; Insured</strong></li>
-            <li><strong>Residential / Commercial / Subcontractor Work</strong></li>
-            <li><strong>Currituck County &amp; Outer Banks</strong></li>
-            <li><strong>Direct owner communication</strong></li>
-          </ul>
-          <a class="btn btn-ink" href="tel:+12522022264">Call Tyler (252) 202-2264</a>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section stone" id="area">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Where we work</p>
-          <h2>Currituck County &amp; the Outer Banks</h2>
-          <p class="lede">Croatan Land Services works properties across Currituck County and the Outer Banks. If you are nearby and not sure you are in the service area, call and ask.</p>
-        </div>
-        <div class="area-layout">
-          <div class="area-panel">
-            <h3>Currituck County</h3>
-            <ul class="towns">
-              <li>Moyock</li>
-              <li>Coinjock</li>
-              <li>Barco</li>
-              <li>Grandy</li>
-              <li>Currituck</li>
-              <li>Corolla</li>
-            </ul>
-          </div>
-          <div class="area-panel">
-            <h3>Outer Banks</h3>
-            <ul class="towns">
-              <li>Duck</li>
-              <li>Southern Shores</li>
-              <li>Kitty Hawk</li>
-              <li>Kill Devil Hills</li>
-              <li>Nags Head</li>
-              <li>Manteo</li>
-            </ul>
-          </div>
-          <div class="area-note">
-            <p class="eyebrow">Coverage</p>
-            <h3>Call with the property address</h3>
-            <p>Tree removal, grading, clearing, and demolition jobs are scheduled around the site, the access, and the work that needs to happen. Residential, commercial, and subcontractor projects are all welcome.</p>
-            <a class="btn btn-ink" href="#estimate">Request a Free Estimate</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section dark" id="process">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">How it works</p>
-          <h2>Straight answers from the first call</h2>
-          <p class="lede">No call center and no runaround. Tell Tyler what the property needs, and he will tell you the next step.</p>
-        </div>
-        <ol class="steps">
-          <li>
-            <span>1</span>
-            <h3>Call or send the details</h3>
-            <p>Share the property location, the service you need, and a few notes about access, trees, grade, or structures.</p>
-          </li>
-          <li>
-            <span>2</span>
-            <h3>Walk the site</h3>
-            <p>The estimate starts with the actual lot: soils, drainage, trees, and how equipment can get in and out.</p>
-          </li>
-          <li>
-            <span>3</span>
-            <h3>Get a straight estimate</h3>
-            <p>You get a clear picture of the work before it starts. Residential, commercial, and subcontractor jobs are quoted the same way.</p>
-          </li>
-          <li>
-            <span>4</span>
-            <h3>Finish clean</h3>
-            <p>The crew does the tree work, grading, clearing, or demolition, then hauls debris and leaves the site ready.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section stone" id="faq">
-      <div class="wrap faq-wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Common questions</p>
-          <h2>Before you call</h2>
-        </div>
-        <div class="faq-list">
-          <details>
-            <summary>What services does Croatan Land Services offer?</summary>
-            <p>Tree removal, grading, land clearing, and demolition. That covers hazardous and storm-damaged trees, lot and driveway grading, brush and stump clearing, and teardown of outbuildings, structures, and concrete.</p>
-          </details>
-          <details>
-            <summary>What area do you serve?</summary>
-            <p>Currituck County and the Outer Banks, including communities such as Moyock, Coinjock, Barco, Grandy, Corolla, Duck, Southern Shores, Kitty Hawk, Kill Devil Hills, Nags Head, and Manteo. Call with the property address if you want coverage confirmed.</p>
-          </details>
-          <details>
-            <summary>Do you take residential and commercial jobs?</summary>
-            <p>Yes. Croatan Land Services handles residential, commercial, and subcontractor work for homeowners, businesses, builders, general contractors, and developers.</p>
-          </details>
-          <details>
-            <summary>Are you insured?</summary>
-            <p>Yes. Croatan Land Services is veteran owned and insured. Tyler Smith is the owner.</p>
-          </details>
-          <details>
-            <summary>How do I get a free estimate?</summary>
-            <p>Call (252) 202-2264, email croatanlandservices@gmail.com, or send the estimate form on this page with the property location and project details.</p>
-          </details>
-          <details>
-            <summary>Who will I talk to?</summary>
-            <p>Tyler Smith, the owner. You get direct communication about the job, the estimate, and the schedule.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section estimate" id="estimate">
-      <div class="wrap estimate-grid">
-        <div>
-          <p class="eyebrow">Free estimate</p>
-          <h2>Tell us about the property</h2>
-          <p>Send the details and Tyler will follow up. If you want an answer now, call <a href="tel:+12522022264">(252) 202-2264</a> or email <a href="mailto:croatanlandservices@gmail.com">croatanlandservices@gmail.com</a>.</p>
-          <div class="contact-stack">
-            <a class="contact-row" href="tel:+12522022264">
-              <span>Phone</span>
-              <strong>(252) 202-2264</strong>
-            </a>
-            <a class="contact-row" href="mailto:croatanlandservices@gmail.com">
-              <span>Email</span>
-              <strong>croatanlandservices@gmail.com</strong>
-            </a>
-            <div class="contact-row">
-              <span>Service area</span>
-              <strong>Currituck County &amp; Outer Banks</strong>
-            </div>
-          </div>
-        </div>
-
-        <form class="estimate-form" id="estimate-form" novalidate>
-          <div class="form-row">
-            <label>
-              Name
-              <input type="text" name="name" autocomplete="name" required>
-            </label>
-            <label>
-              Phone
-              <input type="tel" name="phone" autocomplete="tel" required>
-            </label>
-          </div>
-          <label>
-            Email
-            <input type="email" name="email" autocomplete="email" required>
-          </label>
-          <fieldset>
-            <legend>Service needed</legend>
-            <div class="choice-grid">
-              <label class="choice"><input type="checkbox" name="service" value="Tree Removal"> Tree Removal</label>
-              <label class="choice"><input type="checkbox" name="service" value="Grading"> Grading</label>
-              <label class="choice"><input type="checkbox" name="service" value="Land Clearing"> Land Clearing</label>
-              <label class="choice"><input type="checkbox" name="service" value="Demolition"> Demolition</label>
-            </div>
-          </fieldset>
-          <label>
-            Property location
-            <input type="text" name="location" autocomplete="street-address" placeholder="Town or street address" required>
-          </label>
-          <label>
-            Project details
-            <textarea name="details" rows="5" required placeholder="Trees, grade, brush, structures, access, and anything else Tyler should know."></textarea>
-          </label>
-          <p class="form-error" id="form-error" hidden></p>
-          <button class="btn btn-tan btn-lg" type="submit">Send Estimate Request</button>
-          <p class="form-note">Submitting opens your email app with the request addressed to Tyler. You can also call or email directly if that is easier.</p>
-        </form>
-
-        <div class="form-success" id="form-success" hidden>
-          <p class="eyebrow">Request ready</p>
-          <h3>Your estimate request is ready to send</h3>
-          <p>If your email app opened, send the message to finish. If it did not, use one of the direct options below and Tyler will still get the details.</p>
           <div class="hero-cta">
-            <a class="btn btn-tan" id="mailto-again" href="mailto:croatanlandservices@gmail.com">Open email again</a>
-            <a class="btn btn-ghost-dark" href="tel:+12522022264">Call (252) 202-2264</a>
+            <a class="btn btn-ink btn-lg" href="tel:+12522022264">Call (252) 202-2264</a>
+            <a class="btn btn-ghost-dark btn-lg" href="#estimate" data-tab="estimate">Free Estimate</a>
           </div>
-          <button class="text-btn" type="button" id="form-reset">Send another request</button>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <section class="cta-band">
-      <div class="wrap cta-inner">
-        <div>
-          <p class="eyebrow dark-eye">Ready when the lot is</p>
-          <h2>Call Tyler for tree work, grading, clearing, or demolition</h2>
-          <p>Veteran owned and insured. Currituck County and the Outer Banks.</p>
+    <div class="view" id="view-services" data-view="services" hidden>
+      <section class="section stone">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="eyebrow">What we do</p>
+            <h1>Full land services, start to finish</h1>
+            <p class="lede">One local crew for the work that gets a property ready: trees, grade, brush, and teardown. Residential, commercial, and subcontractor jobs across Currituck County and the Outer Banks.</p>
+          </div>
+          <div class="service-grid">
+            <article class="service-card">
+              <figure>
+                <img src="images/oak-sunset.jpg" alt="Live oak on a coastal ridge at sunset" width="620" height="195">
+              </figure>
+              <div class="service-body">
+                <p class="num">01</p>
+                <h2>Tree Removal</h2>
+                <p>Safe felling, hazardous and storm-damaged tree removal, tight coastal lot access, and full cleanup.</p>
+              </div>
+            </article>
+            <article class="service-card">
+              <figure>
+                <img src="images/skid-steer.jpg" alt="Skid steer loader on a dirt work site" width="400" height="290">
+              </figure>
+              <div class="service-body">
+                <p class="num">02</p>
+                <h2>Grading</h2>
+                <p>Lot leveling, pad and driveway prep, drainage grading, and finish grading built for coastal North Carolina soils.</p>
+              </div>
+            </article>
+            <article class="service-card">
+              <figure>
+                <img src="images/clearing-pines.jpg" alt="Pines and a skid steer on a wooded coastal lot" width="420" height="260">
+              </figure>
+              <div class="service-body">
+                <p class="num">03</p>
+                <h2>Land Clearing</h2>
+                <p>Wooded lots, brush, undergrowth, and stump clearing to get residential and commercial sites build-ready.</p>
+              </div>
+            </article>
+            <article class="service-card">
+              <figure>
+                <img src="images/excavator.jpg" alt="Excavator working a dirt site at sunset" width="349" height="490">
+              </figure>
+              <div class="service-body">
+                <p class="num">04</p>
+                <h2>Demolition</h2>
+                <p>Outbuildings, structures, concrete, and site teardown with thorough debris haul-away.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="worktypes">
+            <div>
+              <p class="eyebrow">Who we work for</p>
+              <h2>Residential, commercial &amp; subcontractor work</h2>
+              <p>Homeowners, business owners, builders, general contractors, and developers who need a dependable site crew. Call Tyler and talk through the property, the access, and the schedule.</p>
+            </div>
+            <ul class="checks">
+              <li><strong>Residential.</strong> Lots, yards, driveways, and storm-damaged trees around the house.</li>
+              <li><strong>Commercial.</strong> Site prep, clearing, grading, and teardown for business properties.</li>
+              <li><strong>Subcontractor work.</strong> A local crew builders and GCs can call when the site needs to move.</li>
+            </ul>
+          </div>
+          <div class="home-actions">
+            <a class="btn btn-tan btn-lg" href="#estimate" data-tab="estimate">Request a Free Estimate</a>
+            <a class="btn btn-ink btn-lg" href="tel:+12522022264">Call (252) 202-2264</a>
+          </div>
         </div>
-        <div class="hero-cta">
-          <a class="btn btn-ink btn-lg" href="tel:+12522022264">Call (252) 202-2264</a>
-          <a class="btn btn-ghost-dark btn-lg" href="mailto:croatanlandservices@gmail.com">Email Tyler</a>
+      </section>
+    </div>
+
+    <div class="view" id="view-about" data-view="about" hidden>
+      <section class="section dark">
+        <div class="wrap about-grid">
+          <div>
+            <p class="eyebrow">About the crew</p>
+            <h1>A real local crew, not a call center</h1>
+            <p>Croatan Land Services is owned and operated by Tyler Smith. When you call, you talk with the owner who runs the work, not a dispatcher reading from a script.</p>
+            <p>Currituck County and the Outer Banks have their own conditions: flat coastal drainage, sandy and wet soils, and tight beach lots. The job has to fit the property. That means showing up when promised, giving a straight estimate, and leaving a clean job site.</p>
+            <ul class="checks light">
+              <li><strong>Straight estimates.</strong> You hear what the work involves and what it costs before the machines start.</li>
+              <li><strong>Coastal lots.</strong> Tight access, sandy ground, and wet spots are part of working this stretch of coast.</li>
+              <li><strong>Site equipment.</strong> Skid steer and excavator work for trees, grade, clearing, and teardown.</li>
+              <li><strong>Clean job sites.</strong> Debris gets hauled, the work area gets cleaned up, and the property is left ready for the next step.</li>
+            </ul>
+          </div>
+          <aside class="cred-card">
+            <img src="images/logo-light.png" alt="Croatan Land Services logo" width="980" height="616">
+            <p class="num">Owner &amp; credentials</p>
+            <h2>Tyler Smith</h2>
+            <ul class="checks">
+              <li><strong>Veteran Owned &amp; Insured</strong></li>
+              <li><strong>Residential / Commercial / Subcontractor Work</strong></li>
+              <li><strong>Currituck County &amp; Outer Banks</strong></li>
+              <li><strong>Direct owner communication</strong></li>
+            </ul>
+            <a class="btn btn-ink" href="tel:+12522022264">Call Tyler (252) 202-2264</a>
+          </aside>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section class="section stone">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="eyebrow">How it works</p>
+            <h2>Straight answers from the first call</h2>
+            <p class="lede">No call center and no runaround. Tell Tyler what the property needs, and he will tell you the next step.</p>
+          </div>
+          <ol class="steps">
+            <li>
+              <span>1</span>
+              <h3>Call or send the details</h3>
+              <p>Share the property location, the service you need, and a few notes about access, trees, grade, or structures.</p>
+            </li>
+            <li>
+              <span>2</span>
+              <h3>Walk the site</h3>
+              <p>The estimate starts with the actual lot: soils, drainage, trees, and how equipment can get in and out.</p>
+            </li>
+            <li>
+              <span>3</span>
+              <h3>Get a straight estimate</h3>
+              <p>You get a clear picture of the work before it starts. Residential, commercial, and subcontractor jobs are quoted the same way.</p>
+            </li>
+            <li>
+              <span>4</span>
+              <h3>Finish clean</h3>
+              <p>The crew does the tree work, grading, clearing, or demolition, then hauls debris and leaves the site ready.</p>
+            </li>
+          </ol>
+          <div class="home-actions">
+            <a class="btn btn-tan btn-lg" href="#estimate" data-tab="estimate">Request a Free Estimate</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="view" id="view-area" data-view="area" hidden>
+      <section class="section stone">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="eyebrow">Where we work</p>
+            <h1>Currituck County &amp; the Outer Banks</h1>
+            <p class="lede">Croatan Land Services works properties across Currituck County and the Outer Banks. If you are nearby and not sure you are in the service area, call and ask.</p>
+          </div>
+          <div class="area-layout">
+            <div class="area-panel">
+              <h2>Currituck County</h2>
+              <ul class="towns">
+                <li>Moyock</li>
+                <li>Coinjock</li>
+                <li>Barco</li>
+                <li>Grandy</li>
+                <li>Currituck</li>
+                <li>Corolla</li>
+              </ul>
+            </div>
+            <div class="area-panel">
+              <h2>Outer Banks</h2>
+              <ul class="towns">
+                <li>Duck</li>
+                <li>Southern Shores</li>
+                <li>Kitty Hawk</li>
+                <li>Kill Devil Hills</li>
+                <li>Nags Head</li>
+                <li>Manteo</li>
+              </ul>
+            </div>
+            <div class="area-note">
+              <p class="eyebrow">Coverage</p>
+              <h2>Call with the property address</h2>
+              <p>Tree removal, grading, clearing, and demolition jobs are scheduled around the site, the access, and the work that needs to happen. Residential, commercial, and subcontractor projects are all welcome.</p>
+              <a class="btn btn-ink" href="#estimate" data-tab="estimate">Request a Free Estimate</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="view" id="view-faq" data-view="faq" hidden>
+      <section class="section stone">
+        <div class="wrap faq-wrap">
+          <div class="sec-head">
+            <p class="eyebrow">Common questions</p>
+            <h1>Before you call</h1>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>What services does Croatan Land Services offer?</summary>
+              <p>Tree removal, grading, land clearing, and demolition. That covers hazardous and storm-damaged trees, lot and driveway grading, brush and stump clearing, and teardown of outbuildings, structures, and concrete.</p>
+            </details>
+            <details>
+              <summary>What area do you serve?</summary>
+              <p>Currituck County and the Outer Banks, including communities such as Moyock, Coinjock, Barco, Grandy, Corolla, Duck, Southern Shores, Kitty Hawk, Kill Devil Hills, Nags Head, and Manteo. Call with the property address if you want coverage confirmed.</p>
+            </details>
+            <details>
+              <summary>Do you take residential and commercial jobs?</summary>
+              <p>Yes. Croatan Land Services handles residential, commercial, and subcontractor work for homeowners, businesses, builders, general contractors, and developers.</p>
+            </details>
+            <details>
+              <summary>Are you insured?</summary>
+              <p>Yes. Croatan Land Services is veteran owned and insured. Tyler Smith is the owner.</p>
+            </details>
+            <details>
+              <summary>How do I get a free estimate?</summary>
+              <p>Call (252) 202-2264, email croatanlandservices@gmail.com, or open the Free Estimate tab and send the property location and project details.</p>
+            </details>
+            <details>
+              <summary>Who will I talk to?</summary>
+              <p>Tyler Smith, the owner. You get direct communication about the job, the estimate, and the schedule.</p>
+            </details>
+          </div>
+          <div class="home-actions">
+            <a class="btn btn-tan btn-lg" href="#estimate" data-tab="estimate">Request a Free Estimate</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="view" id="view-estimate" data-view="estimate" hidden>
+      <section class="section estimate">
+        <div class="wrap estimate-grid">
+          <div>
+            <p class="eyebrow">Free estimate</p>
+            <h1>Tell us about the property</h1>
+            <p>Send the details and Tyler will follow up. If you want an answer now, call <a href="tel:+12522022264">(252) 202-2264</a> or email <a href="mailto:croatanlandservices@gmail.com">croatanlandservices@gmail.com</a>.</p>
+            <div class="contact-stack">
+              <a class="contact-row" href="tel:+12522022264">
+                <span>Phone</span>
+                <strong>(252) 202-2264</strong>
+              </a>
+              <a class="contact-row" href="mailto:croatanlandservices@gmail.com">
+                <span>Email</span>
+                <strong>croatanlandservices@gmail.com</strong>
+              </a>
+              <div class="contact-row">
+                <span>Service area</span>
+                <strong>Currituck County &amp; Outer Banks</strong>
+              </div>
+            </div>
+          </div>
+
+          <form class="estimate-form" id="estimate-form" novalidate>
+            <div class="form-row">
+              <label>
+                Name
+                <input type="text" name="name" autocomplete="name" required>
+              </label>
+              <label>
+                Phone
+                <input type="tel" name="phone" autocomplete="tel" required>
+              </label>
+            </div>
+            <label>
+              Email
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <fieldset>
+              <legend>Service needed</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="checkbox" name="service" value="Tree Removal"> Tree Removal</label>
+                <label class="choice"><input type="checkbox" name="service" value="Grading"> Grading</label>
+                <label class="choice"><input type="checkbox" name="service" value="Land Clearing"> Land Clearing</label>
+                <label class="choice"><input type="checkbox" name="service" value="Demolition"> Demolition</label>
+              </div>
+            </fieldset>
+            <label>
+              Property location
+              <input type="text" name="location" autocomplete="street-address" placeholder="Town or street address" required>
+            </label>
+            <label>
+              Project details
+              <textarea name="details" rows="5" required placeholder="Trees, grade, brush, structures, access, and anything else Tyler should know."></textarea>
+            </label>
+            <p class="form-error" id="form-error" hidden></p>
+            <button class="btn btn-tan btn-lg" type="submit">Send Estimate Request</button>
+            <p class="form-note">Submitting opens your email app with the request addressed to Tyler. You can also call or email directly if that is easier.</p>
+          </form>
+
+          <div class="form-success" id="form-success" hidden>
+            <p class="eyebrow">Request ready</p>
+            <h2>Your estimate request is ready to send</h2>
+            <p>If your email app opened, send the message to finish. If it did not, use one of the direct options below and Tyler will still get the details.</p>
+            <div class="hero-cta">
+              <a class="btn btn-tan" id="mailto-again" href="mailto:croatanlandservices@gmail.com">Open email again</a>
+              <a class="btn btn-ghost-dark" href="tel:+12522022264">Call (252) 202-2264</a>
+            </div>
+            <button class="text-btn" type="button" id="form-reset">Send another request</button>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -422,10 +486,12 @@
       <div>
         <h2>Site</h2>
         <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#area">Service Area</a></li>
-          <li><a href="#estimate">Free Estimate</a></li>
+          <li><a href="#home" data-tab="home">Home</a></li>
+          <li><a href="#services" data-tab="services">Services</a></li>
+          <li><a href="#about" data-tab="about">About</a></li>
+          <li><a href="#area" data-tab="area">Service Area</a></li>
+          <li><a href="#faq" data-tab="faq">FAQ</a></li>
+          <li><a href="#estimate" data-tab="estimate">Free Estimate</a></li>
         </ul>
       </div>
       <div>
@@ -446,8 +512,14 @@
 
   <div class="mobile-bar">
     <a href="tel:+12522022264">Call (252) 202-2264</a>
-    <a href="#estimate">Free Estimate</a>
+    <a href="#estimate" data-tab="estimate">Free Estimate</a>
   </div>
+
+  <noscript>
+    <style>
+      .view[hidden] { display: block !important; }
+    </style>
+  </noscript>
 
   <script src="script.js"></script>
 </body>

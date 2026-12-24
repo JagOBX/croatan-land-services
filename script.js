@@ -8,9 +8,92 @@
   var resetBtn = document.getElementById("form-reset");
   var mailtoAgain = document.getElementById("mailto-again");
   var lastMailto = "mailto:croatanlandservices@gmail.com";
+  var views = ["home", "services", "about", "area", "faq", "estimate"];
+  var titles = {
+    home: "Croatan Land Services | Tree Removal, Grading, Clearing & Demolition | Currituck County & Outer Banks",
+    services: "Services | Croatan Land Services",
+    about: "About Tyler Smith | Croatan Land Services",
+    area: "Service Area | Croatan Land Services",
+    faq: "FAQ | Croatan Land Services",
+    estimate: "Free Estimate | Croatan Land Services"
+  };
 
   if (year) {
     year.textContent = String(new Date().getFullYear());
+  }
+
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+
+  function closeMenu() {
+    if (!toggle || !nav) return;
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open menu");
+  }
+
+  function scrollPageTop() {
+    window.scrollTo(0, 0);
+    window.requestAnimationFrame(function () {
+      window.scrollTo(0, 0);
+    });
+    window.setTimeout(function () {
+      window.scrollTo(0, 0);
+    }, 0);
+  }
+
+  function viewFromHash() {
+    var hash = String(location.hash || "").replace(/^#/, "").replace(/^\//, "");
+    if (!hash || hash === "top" || hash === "main") return "home";
+    if (views.indexOf(hash) !== -1) return hash;
+    return "home";
+  }
+
+  function showView(name, options) {
+    var settings = options || {};
+    views.forEach(function (id) {
+      var view = document.getElementById("view-" + id);
+      if (!view) return;
+      var active = id === name;
+      view.hidden = !active;
+      view.classList.toggle("is-active", active);
+    });
+
+    document.querySelectorAll("[data-tab]").forEach(function (link) {
+      var active = link.getAttribute("data-tab") === name;
+      link.classList.toggle("active", active);
+      if (link.closest(".nav") || link.closest(".site-footer") || link.classList.contains("brand")) {
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      }
+    });
+
+    document.title = titles[name] || titles.home;
+    document.body.setAttribute("data-view", name);
+
+    if (settings.scroll !== false) {
+      scrollPageTop();
+    }
+
+    if (settings.focus) {
+      var heading = document.querySelector("#view-" + name + " h1");
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function goToView(name, push) {
+    var next = views.indexOf(name) === -1 ? "home" : name;
+    var hash = "#" + next;
+    closeMenu();
+    if (push && location.hash !== hash) {
+      location.hash = hash;
+      return;
+    }
+    showView(next, { focus: true });
   }
 
   if (toggle && nav) {
@@ -19,15 +102,36 @@
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
-
-    nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "Open menu");
-      });
-    });
   }
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest("a[href^='#']");
+    if (!link) return;
+    var target = link.getAttribute("href").slice(1);
+    if (target === "main") return;
+    if (target === "top") target = "home";
+    if (views.indexOf(target) === -1) return;
+    event.preventDefault();
+    goToView(target, true);
+  });
+
+  window.addEventListener("hashchange", function () {
+    closeMenu();
+    showView(viewFromHash(), { focus: false });
+  });
+
+  window.addEventListener("popstate", function () {
+    closeMenu();
+    showView(viewFromHash(), { focus: false });
+  });
+
+  if (!location.hash) {
+    history.replaceState(null, "", "#home");
+  }
+
+  showView(viewFromHash(), { focus: false });
+  window.addEventListener("load", scrollPageTop);
+  window.addEventListener("pageshow", scrollPageTop);
 
   function selectedServices() {
     return Array.prototype.map.call(
@@ -66,11 +170,11 @@
       var name = String(data.get("name") || "").trim();
       var phone = String(data.get("phone") || "").trim();
       var email = String(data.get("email") || "").trim();
-      var location = String(data.get("location") || "").trim();
+      var locationValue = String(data.get("location") || "").trim();
       var details = String(data.get("details") || "").trim();
       var services = selectedServices();
 
-      if (!name || !phone || !email || !location || !details) {
+      if (!name || !phone || !email || !locationValue || !details) {
         showError("Please fill in your name, phone, email, property location, and project details.");
         return;
       }
@@ -93,10 +197,10 @@
         "Phone: " + phone,
         "Email: " + email,
         "Service needed: " + services.join(", "),
-        "Property location: " + location,
+        "Property location: " + locationValue,
         "",
         "Project details:",
-        details,
+        details
       ].join("\n");
 
       lastMailto =
@@ -112,9 +216,7 @@
       window.location.href = lastMailto;
       form.hidden = true;
       success.hidden = false;
-      window.requestAnimationFrame(function () {
-        success.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
+      scrollPageTop();
     });
   }
 
