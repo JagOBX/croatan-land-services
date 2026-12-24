@@ -1,3 +1,26 @@
-# New repo
+# Croatan Land Services
 
-This repo was created by a Cursor cloud agent.
+Professional marketing website for Croatan Land Services, a veteran-owned and insured land contractor serving Currituck County and the Outer Banks.
+
+## Business details
+
+- Owner: Tyler Smith
+- Services: Tree Removal, Grading, Clearing, Demolition
+- Phone: (252) 202-2264
+- Email: croatanlandservices@gmail.com
+- Service area: Currituck County & Outer Banks, NC
+- Work types: Residential, Commercial, Subcontractor Work
+
+## Local preview
+
+```bash
+npm start
+```
+
+Then open `http://127.0.0.1:4173`.
+
+## Build check
+
+```bash
+npm run build
+```
