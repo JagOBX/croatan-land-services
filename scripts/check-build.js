@@ -109,6 +109,7 @@ const requiredCopy = [
   "https://croatan-land-services.apps.grok.bot/",
   "twitter:image",
   "rel=\"canonical\"",
+  "Email us",
 ];
 const missingCopy = requiredCopy.filter((term) => !html.includes(term));
 if (missingCopy.length) {
@@ -127,6 +128,16 @@ const bannedClaims = [
 const foundClaims = bannedClaims.filter((term) => html.toLowerCase().includes(term));
 if (foundClaims.length) {
   console.error("Found claims that are not in the brief:\n" + foundClaims.join("\n"));
+  process.exit(1);
+}
+
+const script = fs.readFileSync(path.join(root, "script.js"), "utf8");
+if (!script.includes("https://formsubmit.co/ajax/croatanlandservices@gmail.com")) {
+  console.error("Estimate form is not wired to FormSubmit.");
+  process.exit(1);
+}
+if (script.includes('fetch("/api/estimate"')) {
+  console.error("Estimate form still posts to /api/estimate.");
   process.exit(1);
 }
 

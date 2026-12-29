@@ -272,24 +272,40 @@
     });
   }
 
-  function revealSuccess(lead, result) {
-    var delivered = result && result.delivered === true;
-    var stored = result && result.stored === true;
+  function formSubmitSucceeded(body) {
+    return Boolean(body) && (body.success === true || body.success === "true");
+  }
+
+  function buildFormSubmitPayload(lead) {
+    return {
+      name: lead.name,
+      phone: lead.phone,
+      email: lead.email,
+      _replyto: lead.email,
+      "Service needed": lead.services.join(", "),
+      "Property location": lead.location,
+      "Project details": lead.details,
+      _subject: "New estimate request - Croatan Land Services",
+      _template: "table",
+      _captcha: "false",
+      _honey: lead.honey || ""
+    };
+  }
+
+  function revealSuccess(lead, delivered) {
     lastMailto = buildMailto(lead);
     if (mailtoAgain) mailtoAgain.setAttribute("href", lastMailto);
     renderDetails(lead);
 
     if (delivered) {
       successKicker.textContent = "Request sent";
-      successTitle.textContent = "Tyler received your estimate request";
-      successCopy.textContent = "The site confirmed email delivery to Croatan Land Services. You can still call if you want to talk now.";
-      if (mailtoAgain) mailtoAgain.hidden = true;
+      successTitle.textContent = "Your estimate request was sent";
+      successCopy.textContent = "The form service confirmed the submission to Croatan Land Services. You can still call if you want to talk now.";
+      if (mailtoAgain) mailtoAgain.hidden = false;
     } else {
-      successKicker.textContent = "Request not confirmed";
+      successKicker.textContent = "Request did not go through";
       successTitle.textContent = "Please call or email so Tyler gets this";
-      successCopy.textContent = stored
-        ? "Your details were saved on the site, but email delivery to Tyler was not confirmed. Call or send the prefilled email so he receives the request."
-        : "Email delivery to Tyler was not confirmed. Call or send the prefilled email so he receives the request.";
+      successCopy.textContent = "The request didn't go through. Call or send the prefilled email so Tyler receives the details.";
       if (mailtoAgain) mailtoAgain.hidden = false;
     }
 
@@ -313,7 +329,7 @@
         location: String(data.get("location") || "").trim(),
         details: String(data.get("details") || "").trim(),
         services: selectedServices(),
-        company: String(data.get("company") || "").trim()
+        honey: String(data.get("_honey") || "").trim()
       };
 
       if (!lead.name || !lead.phone || !lead.email || !lead.location || !lead.details) {
@@ -339,27 +355,39 @@
         submit.textContent = "Sending…";
       }
 
-      fetch("/api/estimate", {
+      if (lead.honey) {
+        revealSuccess(lead, false);
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = "Send Estimate Request";
+        }
+        return;
+      }
+
+      fetch("https://formsubmit.co/ajax/croatanlandservices@gmail.com", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(lead)
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(buildFormSubmitPayload(lead))
       })
         .then(function (response) {
-          return response.json().then(function (body) {
-            return { ok: response.ok, body: body };
-          }).catch(function () {
-            return { ok: false, body: {} };
+          return response.text().then(function (text) {
+            var body = {};
+            try {
+              body = JSON.parse(text);
+            } catch (error) {
+              body = {};
+            }
+            return formSubmitSucceeded(body);
           });
         })
-        .then(function (result) {
-          if (!result.ok && result.body && result.body.error) {
-            showError(result.body.error);
-            return;
-          }
-          revealSuccess(lead, result.body || {});
+        .then(function (delivered) {
+          revealSuccess(lead, delivered === true);
         })
         .catch(function () {
-          revealSuccess(lead, { delivered: false, stored: false });
+          revealSuccess(lead, false);
         })
         .then(function () {
           if (submit) {

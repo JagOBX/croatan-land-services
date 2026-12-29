@@ -1,6 +1,6 @@
 # Croatan Land Services
 
-Professional marketing website for Croatan Land Services, a veteran-owned and insured land contractor serving Currituck County and the Outer Banks.
+Marketing website for Croatan Land Services, a veteran-owned and insured land contractor serving Currituck County and the Outer Banks. The site covers tree removal, grading, land clearing, and demolition, and it lets visitors call Tyler Smith or send a free estimate request.
 
 ## Business details
 
@@ -19,7 +19,32 @@ npm start
 
 Then open `http://127.0.0.1:4173`.
 
-Estimate requests post to `/api/estimate`. The server stores each lead and emails `croatanlandservices@gmail.com` when `RESEND_API_KEY` is set. Without that key, the form still saves the lead locally and the confirmation tells the visitor to call or send the prefilled email.
+## Build
+
+```bash
+npm install
+npm run build
+```
+
+The build checks the site copy and writes the static files to `public/`. That folder is what a static host should publish.
+
+## Static hosting
+
+This site can be hosted as static files, including GitHub Pages, at `croatanlandservices.com`.
+
+1. Run `npm run build`.
+2. Publish the contents of `public/`.
+3. Point the custom domain at that host.
+
+The estimate form does not need this project's own server. The static build posts the request to FormSubmit at `https://formsubmit.co/ajax/croatanlandservices@gmail.com`. FormSubmit emails the request to `croatanlandservices@gmail.com`.
+
+The first submission triggers a one-time FormSubmit activation email to `croatanlandservices@gmail.com`. Tyler must open that email and click the activation link before later estimate requests are delivered. Until that activation is done, the form treats the submission as not sent and shows the call and email fallback.
+
+After activation, FormSubmit can replace the visible email address in the form endpoint with a random alias. If that happens, update the FormSubmit URL in `script.js` to the alias FormSubmit provides, then rebuild.
+
+A plain Email us link to `croatanlandservices@gmail.com` stays on the estimate page and in the footer, so visitors can still write directly.
+
+The Grok Build version can still run `/api/estimate`. The static files in `public/` do not use that route.
 
 ## Job photos
 
@@ -30,11 +55,3 @@ Replace these files to drop in real job photos. Keep the same filenames:
 - `images/jobs/grading.webp`
 - `images/jobs/land-clearing.webp`
 - `images/jobs/demolition.webp`
-
-## Build
-
-```bash
-npm run build
-```
-
-This checks the site copy, writes the public files, and applies database migrations when `DATABASE_URL` is set.
