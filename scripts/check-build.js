@@ -7,17 +7,24 @@ const required = [
   "index.html",
   "styles.css",
   "script.js",
+  "server.js",
   "favicon.png",
   "apple-touch-icon.png",
   "og.jpg",
-  "images/logo-dark.png",
-  "images/logo-light.png",
-  "images/logo-mark-dark.png",
-  "images/hero-sunset.jpg",
-  "images/skid-steer.jpg",
-  "images/excavator.jpg",
-  "images/oak-sunset.jpg",
-  "images/clearing-pines.jpg",
+  "robots.txt",
+  "sitemap.xml",
+  "cursor-app.json",
+  "images/logo-dark.webp",
+  "images/logo-light.webp",
+  "images/logo-mark-dark.webp",
+  "images/jobs/hero.webp",
+  "images/jobs/tree-removal.webp",
+  "images/jobs/grading.webp",
+  "images/jobs/land-clearing.webp",
+  "images/jobs/demolition.webp",
+  "lib/estimate.js",
+  "lib/db.js",
+  "migrations/001_create_estimate_leads.sql",
 ];
 
 const missing = required.filter((file) => !fs.existsSync(path.join(root, file)));
@@ -54,9 +61,11 @@ const banned = [
   "bGVhY2hmaWVsZA==",
 ].map(decode);
 
+const textExt = new Set([".html", ".css", ".js", ".mjs", ".json", ".txt", ".xml", ".md", ".sql"]);
+
 function walk(dir, files = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "public") continue;
+    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "public" || entry.name === ".pglite") continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full, files);
     else files.push(full);
@@ -66,7 +75,8 @@ function walk(dir, files = []) {
 
 const hits = [];
 for (const file of walk(root)) {
-  const text = fs.readFileSync(file).toString("latin1").toLowerCase();
+  if (!textExt.has(path.extname(file).toLowerCase())) continue;
+  const text = fs.readFileSync(file, "utf8").toLowerCase();
   for (const term of banned) {
     if (text.includes(term.toLowerCase())) {
       hits.push(`${path.relative(root, file)}: ${term}`);
@@ -96,10 +106,27 @@ const requiredCopy = [
   "Residential",
   "Commercial",
   "Subcontractor",
+  "https://croatan-land-services.apps.grok.bot/",
+  "twitter:image",
+  "rel=\"canonical\"",
 ];
 const missingCopy = requiredCopy.filter((term) => !html.includes(term));
 if (missingCopy.length) {
   console.error("Missing required Croatan Land Services copy:\n" + missingCopy.join("\n"));
+  process.exit(1);
+}
+
+const bannedClaims = [
+  "call center",
+  "dispatcher",
+  "walk the site",
+  "before the machines start",
+  "skid steer",
+  "done right. the first time",
+];
+const foundClaims = bannedClaims.filter((term) => html.toLowerCase().includes(term));
+if (foundClaims.length) {
+  console.error("Found claims that are not in the brief:\n" + foundClaims.join("\n"));
   process.exit(1);
 }
 

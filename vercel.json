@@ -1,3 +1,9 @@
 {
-  "outputDirectory": "public"
+  "rewrites": [
+    { "source": "/services", "destination": "/services/index.html" },
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/service-area", "destination": "/service-area/index.html" },
+    { "source": "/faq", "destination": "/faq/index.html" },
+    { "source": "/estimate", "destination": "/estimate/index.html" }
+  ]
 }

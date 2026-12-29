@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://croatan-land-services.apps.grok.bot/sitemap.xml

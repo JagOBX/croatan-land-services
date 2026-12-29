@@ -2,8 +2,15 @@
   "name": "croatan-land-services",
   "private": true,
   "description": "Marketing website for Croatan Land Services, Currituck County and the Outer Banks.",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "build": "node scripts/check-build.js && node scripts/write-public.js",
-    "start": "python3 -m http.server 4173 --bind 127.0.0.1"
+    "build": "node scripts/check-build.js && node scripts/write-public.js && node scripts/migrate.mjs",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "pg": "^8.23.1"
   }
 }
