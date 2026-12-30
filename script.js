@@ -297,8 +297,15 @@
     });
   }
 
-  function formSubmitSucceeded(body) {
-    return Boolean(body) && (body.success === true || body.success === "true");
+  function formSubmitOutcome(responseOk, body) {
+    if (responseOk && body && (body.success === true || body.success === "true")) {
+      return "sent";
+    }
+    var message = String((body && body.message) || "");
+    if (responseOk && body && (body.activation === true || /activat/i.test(message))) {
+      return "activation";
+    }
+    return "error";
   }
 
   function buildFormSubmitPayload(lead) {
@@ -317,21 +324,24 @@
     };
   }
 
-  function revealSuccess(lead, delivered) {
+  function revealSuccess(lead, outcome) {
     lastMailto = buildMailto(lead);
     if (mailtoAgain) mailtoAgain.setAttribute("href", lastMailto);
     renderDetails(lead);
+    if (mailtoAgain) mailtoAgain.hidden = false;
 
-    if (delivered) {
+    if (outcome === "sent") {
       successKicker.textContent = "Request sent";
       successTitle.textContent = "Your estimate request was sent";
       successCopy.textContent = "The form service confirmed the submission to Croatan Land Services. You can still call if you want to talk now.";
-      if (mailtoAgain) mailtoAgain.hidden = false;
+    } else if (outcome === "activation") {
+      successKicker.textContent = "Request received";
+      successTitle.textContent = "Your estimate request was received";
+      successCopy.textContent = "Your request was received. Croatan Land Services is finishing form setup. Call or email if you want to talk now.";
     } else {
       successKicker.textContent = "Request did not go through";
       successTitle.textContent = "Please call or email so Tyler gets this";
       successCopy.textContent = "The request didn't go through. Call or send the prefilled email so Tyler receives the details.";
-      if (mailtoAgain) mailtoAgain.hidden = false;
     }
 
     form.hidden = true;
@@ -381,7 +391,7 @@
       }
 
       if (lead.honey) {
-        revealSuccess(lead, false);
+        revealSuccess(lead, "error");
         if (submit) {
           submit.disabled = false;
           submit.textContent = "Send Estimate Request";
@@ -405,14 +415,14 @@
             } catch (error) {
               body = {};
             }
-            return formSubmitSucceeded(body);
+            return formSubmitOutcome(response.ok, body);
           });
         })
-        .then(function (delivered) {
-          revealSuccess(lead, delivered === true);
+        .then(function (outcome) {
+          revealSuccess(lead, outcome);
         })
         .catch(function () {
-          revealSuccess(lead, false);
+          revealSuccess(lead, "error");
         })
         .then(function () {
           if (submit) {

@@ -38,7 +38,7 @@ This site can be hosted as static files, including GitHub Pages, at `croatanland
 
 The estimate form does not need this project's own server. The static build posts the request to FormSubmit at `https://formsubmit.co/ajax/croatanlandservices@hotmail.com`. FormSubmit emails the request to `croatanlandservices@hotmail.com`.
 
-The first submission triggers a one-time FormSubmit activation email to `croatanlandservices@hotmail.com`. Tyler must open that email and click the activation link before later estimate requests are delivered. Until that activation is done, the form treats the submission as not sent and shows the call and email fallback.
+The first submission triggers a one-time FormSubmit activation email to `croatanlandservices@hotmail.com`. Tyler must open that email and click the activation link before later estimate requests are delivered. Until that activation is done, the form tells the visitor the request was received and that form setup is still being finished, and it keeps the call and email fallback on screen. A confirmed submission shows the sent state. A network or service error shows the call and email fallback.
 
 After activation, FormSubmit can replace the visible email address in the form endpoint with a random alias. If that happens, update the FormSubmit URL in `script.js` to the alias FormSubmit provides, then rebuild.
 
