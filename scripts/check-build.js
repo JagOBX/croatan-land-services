@@ -105,7 +105,7 @@ const requiredCopy = [
   "Tyler Smith",
   "(252) 202-2264",
   "tel:+12522022264",
-  "croatanlandservices@gmail.com",
+  "croatanlandservices@hotmail.com",
   "Currituck County",
   "Outer Banks",
   "Tree Removal",
@@ -144,8 +144,13 @@ if (foundClaims.length) {
 }
 
 const script = fs.readFileSync(path.join(root, "script.js"), "utf8");
-if (!script.includes("https://formsubmit.co/ajax/croatanlandservices@gmail.com")) {
+if (!script.includes("https://formsubmit.co/ajax/croatanlandservices@hotmail.com")) {
   console.error("Estimate form is not wired to FormSubmit.");
+  process.exit(1);
+}
+const oldMailbox = decode("Z21haWwuY29t");
+if (script.toLowerCase().includes(oldMailbox) || html.toLowerCase().includes(oldMailbox)) {
+  console.error("Site copy still contains the old mailbox host.");
   process.exit(1);
 }
 if (script.includes('fetch("/api/estimate"')) {

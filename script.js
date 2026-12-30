@@ -11,7 +11,7 @@
   var successTitle = document.getElementById("success-title");
   var successCopy = document.getElementById("success-copy");
   var successDetails = document.getElementById("success-details");
-  var lastMailto = "mailto:croatanlandservices@gmail.com";
+  var lastMailto = "mailto:croatanlandservices@hotmail.com";
   var views = ["home", "services", "about", "area", "faq", "estimate"];
   var paths = {
     home: "/",
@@ -271,7 +271,7 @@
       lead.details
     ].join("\n");
     return (
-      "mailto:croatanlandservices@gmail.com?subject=" +
+      "mailto:croatanlandservices@hotmail.com?subject=" +
       encodeURIComponent(subject) +
       "&body=" +
       encodeURIComponent(body)
@@ -389,7 +389,7 @@
         return;
       }
 
-      fetch("https://formsubmit.co/ajax/croatanlandservices@gmail.com", {
+      fetch("https://formsubmit.co/ajax/croatanlandservices@hotmail.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

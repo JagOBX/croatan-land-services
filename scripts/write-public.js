@@ -130,7 +130,7 @@ function businessNode() {
     url: `${base}/`,
     description: "Veteran owned and insured land contractor offering tree removal, grading, clearing, and demolition across Currituck County and the Outer Banks.",
     telephone: "+1-252-202-2264",
-    email: "croatanlandservices@gmail.com",
+    email: "croatanlandservices@hotmail.com",
     image: `${base}/images/jobs/hero-1200.webp`,
     logo: `${base}/images/logo-light.webp`,
     founder: { "@type": "Person", name: "Tyler Smith" },

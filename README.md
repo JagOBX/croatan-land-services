@@ -7,7 +7,7 @@ Marketing website for Croatan Land Services, a veteran-owned and insured land co
 - Owner: Tyler Smith
 - Services: Tree Removal, Grading, Clearing, Demolition
 - Phone: (252) 202-2264
-- Email: croatanlandservices@gmail.com
+- Email: croatanlandservices@hotmail.com
 - Service area: Currituck County & Outer Banks, NC
 - Work types: Residential, Commercial, Subcontractor Work
 
@@ -36,13 +36,13 @@ This site can be hosted as static files, including GitHub Pages, at `croatanland
 2. Publish the contents of `public/`.
 3. Point the custom domain at that host.
 
-The estimate form does not need this project's own server. The static build posts the request to FormSubmit at `https://formsubmit.co/ajax/croatanlandservices@gmail.com`. FormSubmit emails the request to `croatanlandservices@gmail.com`.
+The estimate form does not need this project's own server. The static build posts the request to FormSubmit at `https://formsubmit.co/ajax/croatanlandservices@hotmail.com`. FormSubmit emails the request to `croatanlandservices@hotmail.com`.
 
-The first submission triggers a one-time FormSubmit activation email to `croatanlandservices@gmail.com`. Tyler must open that email and click the activation link before later estimate requests are delivered. Until that activation is done, the form treats the submission as not sent and shows the call and email fallback.
+The first submission triggers a one-time FormSubmit activation email to `croatanlandservices@hotmail.com`. Tyler must open that email and click the activation link before later estimate requests are delivered. Until that activation is done, the form treats the submission as not sent and shows the call and email fallback.
 
 After activation, FormSubmit can replace the visible email address in the form endpoint with a random alias. If that happens, update the FormSubmit URL in `script.js` to the alias FormSubmit provides, then rebuild.
 
-A plain Email us link to `croatanlandservices@gmail.com` stays on the estimate page and in the footer, so visitors can still write directly.
+A plain Email us link to `croatanlandservices@hotmail.com` stays on the estimate page and in the footer, so visitors can still write directly.
 
 The Grok Build version can still run `/api/estimate`. The static files in `public/` do not use that route.
 
