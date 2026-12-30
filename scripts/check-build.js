@@ -8,20 +8,30 @@ const required = [
   "styles.css",
   "script.js",
   "server.js",
+  "favicon.ico",
   "favicon.png",
+  "favicon-48.png",
   "apple-touch-icon.png",
   "og.jpg",
   "robots.txt",
   "sitemap.xml",
+  "llms.txt",
+  "404.html",
   "cursor-app.json",
   "images/logo-dark.webp",
+  "images/logo-dark-280.webp",
   "images/logo-light.webp",
   "images/logo-mark-dark.webp",
   "images/jobs/hero.webp",
+  "images/jobs/hero-800.webp",
   "images/jobs/tree-removal.webp",
+  "images/jobs/tree-removal-640.webp",
   "images/jobs/grading.webp",
+  "images/jobs/grading-640.webp",
   "images/jobs/land-clearing.webp",
+  "images/jobs/land-clearing-640.webp",
   "images/jobs/demolition.webp",
+  "images/jobs/demolition-640.webp",
   "lib/estimate.js",
   "lib/db.js",
   "migrations/001_create_estimate_leads.sql",
@@ -106,10 +116,12 @@ const requiredCopy = [
   "Residential",
   "Commercial",
   "Subcontractor",
-  "https://croatan-land-services.apps.grok.bot/",
+  "https://croatanlandservices.com/",
   "twitter:image",
+  "og:image:alt",
   "rel=\"canonical\"",
   "Email us",
+  "https://croatanlandservices.com/#business",
 ];
 const missingCopy = requiredCopy.filter((term) => !html.includes(term));
 if (missingCopy.length) {
@@ -138,6 +150,25 @@ if (!script.includes("https://formsubmit.co/ajax/croatanlandservices@gmail.com")
 }
 if (script.includes('fetch("/api/estimate"')) {
   console.error("Estimate form still posts to /api/estimate.");
+  process.exit(1);
+}
+if (!script.includes("https://croatanlandservices.com")) {
+  console.error("script.js is missing the croatanlandservices.com base URL.");
+  process.exit(1);
+}
+
+const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
+const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+if (!robots.includes("Sitemap: https://croatanlandservices.com/sitemap.xml") || !robots.includes("Allow: /")) {
+  console.error("robots.txt must allow crawlers and point to the HTTPS sitemap.");
+  process.exit(1);
+}
+if (!sitemap.includes("https://croatanlandservices.com/") || !sitemap.includes("<lastmod>")) {
+  console.error("sitemap.xml must use HTTPS URLs and lastmod dates.");
+  process.exit(1);
+}
+if (html.includes("sameAs")) {
+  console.error("Business schema should leave sameAs out until an outside profile is confirmed.");
   process.exit(1);
 }
 

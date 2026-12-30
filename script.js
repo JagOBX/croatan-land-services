@@ -30,14 +30,22 @@
     "/estimate": "estimate"
   };
   var titles = {
-    home: "Croatan Land Services | Tree Removal, Grading, Clearing & Demolition | Currituck County & Outer Banks",
-    services: "Services | Croatan Land Services",
+    home: "Tree Removal & Land Clearing | Croatan Land Services",
+    services: "Land Clearing, Grading & Demolition | Croatan Land Services",
     about: "About Tyler Smith | Croatan Land Services",
-    area: "Service Area | Croatan Land Services",
-    faq: "FAQ | Croatan Land Services",
-    estimate: "Free Estimate | Croatan Land Services"
+    area: "Currituck & Outer Banks Service Area | Croatan Land Services",
+    faq: "Land Services FAQ | Croatan Land Services",
+    estimate: "Request a Land Services Estimate | Croatan Land Services"
   };
-  var baseUrl = "https://croatan-land-services.apps.grok.bot";
+  var descriptions = {
+    home: "Veteran owned and insured tree removal, grading, land clearing, and demolition in Currituck County and the Outer Banks. Call (252) 202-2264.",
+    services: "Tree removal, grading, land clearing, and demolition for homes, businesses, and contractors in Currituck County and the Outer Banks.",
+    about: "Meet Tyler Smith, owner of Croatan Land Services, a veteran owned and insured land contractor serving Currituck County and the Outer Banks, NC.",
+    area: "Croatan Land Services works across Currituck County and the Outer Banks. Send the property location or call (252) 202-2264 to confirm coverage.",
+    faq: "Answers about Croatan Land Services: the work we do, where we work, insurance, residential and commercial jobs, and how to request an estimate.",
+    estimate: "Request an estimate for tree removal, grading, land clearing, or demolition. Send your property location and project details, or call (252) 202-2264."
+  };
+  var baseUrl = "https://croatanlandservices.com";
 
   if (year) {
     year.textContent = String(new Date().getFullYear());
@@ -81,11 +89,17 @@
 
   function updateHead(name) {
     var url = baseUrl + paths[name];
-    document.title = titles[name] || titles.home;
+    var title = titles[name] || titles.home;
+    var description = descriptions[name] || descriptions.home;
+    document.title = title;
     var canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute("href", url);
+    setMeta("description", description);
     setMeta("og:url", url, "property");
-    setMeta("og:title", titles[name] || titles.home, "property");
+    setMeta("og:title", title, "property");
+    setMeta("og:description", description, "property");
+    setMeta("twitter:title", title);
+    setMeta("twitter:description", description);
   }
 
   function showView(name, options) {
@@ -182,13 +196,19 @@
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === "_blank") return;
     var name = link.getAttribute("data-tab");
     if (views.indexOf(name) === -1) return;
+    if (!document.getElementById("view-" + name)) return;
     event.preventDefault();
     goToView(name, true);
   });
 
   window.addEventListener("popstate", function () {
     closeMenu();
-    showView(viewFromLocation(), { focus: false });
+    var next = viewFromLocation();
+    if (!document.getElementById("view-" + next)) {
+      location.reload();
+      return;
+    }
+    showView(next, { focus: false });
   });
 
   window.addEventListener("hashchange", function () {
@@ -200,10 +220,15 @@
   });
 
   var initial = viewFromLocation();
-  if (location.hash && location.hash !== "#main") {
+  var initialHash = String(location.hash || "").replace(/^#/, "");
+  if (location.hash && location.hash !== "#main" && views.indexOf(initialHash) !== -1) {
     history.replaceState({ view: initial }, "", paths[initial]);
   }
-  showView(initial, { focus: false, scroll: false });
+  showView(initial, { focus: false, scroll: !location.hash || location.hash === "#main" });
+  if (location.hash && location.hash !== "#main" && views.indexOf(initialHash) === -1) {
+    var anchor = document.getElementById(initialHash);
+    if (anchor) anchor.scrollIntoView({ block: "start" });
+  }
 
   function selectedServices() {
     return Array.prototype.map.call(

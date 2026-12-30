@@ -49,14 +49,19 @@ function safeFile(urlPath) {
   return resolved;
 }
 
-function serveFile(res, filePath) {
+function serveFile(res, filePath, status = 200) {
   fs.readFile(filePath, (error, data) => {
     if (error) {
+      const notFound = path.join(publicDir, "404.html");
+      if (status === 200 && fs.existsSync(notFound)) {
+        serveFile(res, notFound, 404);
+        return;
+      }
       send(res, 404, "Not found", { "Content-Type": "text/plain; charset=utf-8" });
       return;
     }
     const type = types[path.extname(filePath).toLowerCase()] || "application/octet-stream";
-    send(res, 200, data, { "Content-Type": type });
+    send(res, status, data, { "Content-Type": type });
   });
 }
 
@@ -111,6 +116,11 @@ const server = http.createServer(async (req, res) => {
         serveFile(res, indexFile);
         return;
       }
+    }
+    const notFound = path.join(publicDir, "404.html");
+    if (fs.existsSync(notFound)) {
+      serveFile(res, notFound, 404);
+      return;
     }
     send(res, 404, "Not found", { "Content-Type": "text/plain; charset=utf-8" });
   });

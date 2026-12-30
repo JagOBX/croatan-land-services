@@ -348,10 +348,22 @@ p {
 .hero-photo {
   position: absolute;
   inset: 0;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background:
     linear-gradient(90deg, rgba(18, 18, 16, 0.86) 0%, rgba(18, 18, 16, 0.58) 46%, rgba(18, 18, 16, 0.28) 100%),
-    linear-gradient(180deg, rgba(18, 18, 16, 0.18), rgba(18, 18, 16, 0.72)),
-    url("/images/jobs/hero.webp") center / cover no-repeat;
+    linear-gradient(180deg, rgba(18, 18, 16, 0.18), rgba(18, 18, 16, 0.72));
 }
 
 .hero-grid {
@@ -447,6 +459,27 @@ p {
   margin-top: 28px;
 }
 
+.related-links {
+  margin: 22px 0 0;
+  color: var(--text-soft);
+}
+
+.related-links a {
+  color: #3f3118;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .related-links,
+.estimate .related-links {
+  color: var(--muted);
+}
+
+.dark .related-links a,
+.estimate .related-links a {
+  color: var(--tan-2);
+}
+
 .service-card h2,
 .area-panel h2,
 .area-note h2,
@@ -495,6 +528,7 @@ p {
   border: 1px solid #cfc4b2;
   border-radius: 12px;
   box-shadow: 0 10px 28px rgba(40, 32, 20, 0.06);
+  scroll-margin-top: 108px;
 }
 
 .service-card figure {
@@ -799,6 +833,18 @@ p {
 
 .estimate {
   background: var(--ink);
+}
+
+.estimate-intro p a {
+  color: #f3e2bc;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.form-note a {
+  color: #3f3118;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .estimate-grid {
