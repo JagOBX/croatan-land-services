@@ -152,8 +152,12 @@ if (foundClaims.length) {
 }
 
 const script = fs.readFileSync(path.join(root, "script.js"), "utf8");
-if (!script.includes("https://formsubmit.co/ajax/croatanlandservices@hotmail.com")) {
-  console.error("Estimate form is not wired to FormSubmit.");
+if (!script.includes("https://api.web3forms.com/submit")) {
+  console.error("Estimate form is not wired to Web3Forms.");
+  process.exit(1);
+}
+if (/formsubmit/i.test(script) || /formsubmit/i.test(html)) {
+  console.error("Estimate form still references FormSubmit.");
   process.exit(1);
 }
 const oldMailbox = decode("Z21haWwuY29t");

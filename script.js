@@ -297,34 +297,30 @@
     });
   }
 
-  function formSubmitOutcome(responseOk, body) {
-    if (responseOk && body && (body.success === true || body.success === "true")) {
-      return "sent";
-    }
-    var message = String((body && body.message) || "");
-    if (responseOk && body && (body.activation === true || /activat/i.test(message))) {
-      return "activation";
-    }
-    return "error";
+  function web3formsError(body) {
+    if (body && body.message) return String(body.message);
+    if (body && body.body && body.body.message) return String(body.body.message);
+    if (body && body.error) return String(body.error);
+    return "The form service did not confirm the submission.";
   }
 
-  function buildFormSubmitPayload(lead) {
+  function buildWeb3FormsPayload(lead) {
     return {
+      access_key: "4bd02644-2f51-40d1-99c1-20a333a22c38",
       name: lead.name,
       phone: lead.phone,
       email: lead.email,
-      _replyto: lead.email,
-      "Service needed": lead.services.join(", "),
-      "Property location": lead.location,
-      "Project details": lead.details,
-      _subject: "New estimate request - Croatan Land Services",
-      _template: "table",
-      _captcha: "false",
-      _honey: lead.honey || ""
+      service: lead.services.join(", "),
+      message: lead.details,
+      location: lead.location,
+      subject: "New estimate request - croatanlandservices.com",
+      from_name: "Croatan Land Services Website",
+      replyto: lead.email,
+      botcheck: false
     };
   }
 
-  function revealSuccess(lead, outcome) {
+  function revealSuccess(lead, outcome, errorMessage) {
     lastMailto = buildMailto(lead);
     if (mailtoAgain) mailtoAgain.setAttribute("href", lastMailto);
     renderDetails(lead);
@@ -334,14 +330,10 @@
       successKicker.textContent = "Request sent";
       successTitle.textContent = "Your estimate request was sent";
       successCopy.textContent = "The form service confirmed the submission to Croatan Land Services. You can still call if you want to talk now.";
-    } else if (outcome === "activation") {
-      successKicker.textContent = "Request received";
-      successTitle.textContent = "Your estimate request was received";
-      successCopy.textContent = "Your request was received. Croatan Land Services is finishing form setup. Call or email if you want to talk now.";
     } else {
       successKicker.textContent = "Request did not go through";
       successTitle.textContent = "Please call or email so Tyler gets this";
-      successCopy.textContent = "The request didn't go through. Call or send the prefilled email so Tyler receives the details.";
+      successCopy.textContent = (errorMessage || "The request didn't go through.") + " Call or send the prefilled email so Tyler receives the details.";
     }
 
     form.hidden = true;
@@ -364,7 +356,7 @@
         location: String(data.get("location") || "").trim(),
         details: String(data.get("details") || "").trim(),
         services: selectedServices(),
-        honey: String(data.get("_honey") || "").trim()
+        botcheck: data.get("botcheck") === "on"
       };
 
       if (!lead.name || !lead.phone || !lead.email || !lead.location || !lead.details) {
@@ -390,8 +382,8 @@
         submit.textContent = "Sending…";
       }
 
-      if (lead.honey) {
-        revealSuccess(lead, "error");
+      if (lead.botcheck) {
+        revealSuccess(lead, "error", "The request didn't go through.");
         if (submit) {
           submit.disabled = false;
           submit.textContent = "Send Estimate Request";
@@ -399,13 +391,13 @@
         return;
       }
 
-      fetch("https://formsubmit.co/ajax/croatanlandservices@hotmail.com", {
+      fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json"
         },
-        body: JSON.stringify(buildFormSubmitPayload(lead))
+        body: JSON.stringify(buildWeb3FormsPayload(lead))
       })
         .then(function (response) {
           return response.text().then(function (text) {
@@ -415,14 +407,17 @@
             } catch (error) {
               body = {};
             }
-            return formSubmitOutcome(response.ok, body);
+            if (body && body.success === true) {
+              return { outcome: "sent" };
+            }
+            return { outcome: "error", message: web3formsError(body) };
           });
         })
-        .then(function (outcome) {
-          revealSuccess(lead, outcome);
+        .then(function (result) {
+          revealSuccess(lead, result.outcome, result.message);
         })
         .catch(function () {
-          revealSuccess(lead, "error");
+          revealSuccess(lead, "error", "The form service could not be reached.");
         })
         .then(function () {
           if (submit) {
