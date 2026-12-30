@@ -4,7 +4,7 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const out = path.join(root, "public");
 const base = "https://croatanlandservices.com";
-const imageAlt = "Croatan Land Services name with a tree and construction equipment";
+const imageAlt = "Croatan Land Services pickup and a track loader carrying a tree";
 
 const files = [
   "index.html",
@@ -44,10 +44,38 @@ const images = [
   "images/jobs/land-clearing-640.webp",
   "images/jobs/land-clearing-960.webp",
   "images/jobs/land-clearing-1400.webp",
-  "images/jobs/demolition.webp",
-  "images/jobs/demolition-640.webp",
-  "images/jobs/demolition-960.webp",
-  "images/jobs/demolition-1400.webp",
+  "images/jobs/gravel-driveway.webp",
+  "images/jobs/gravel-driveway-640.webp",
+  "images/jobs/gravel-driveway-960.webp",
+  "images/jobs/gravel-driveway-1400.webp",
+  "images/jobs/debris-removal.webp",
+  "images/jobs/debris-removal-640.webp",
+  "images/jobs/debris-removal-960.webp",
+  "images/jobs/debris-removal-1400.webp",
+  "images/jobs/site-preparation.webp",
+  "images/jobs/site-preparation-640.webp",
+  "images/jobs/site-preparation-960.webp",
+  "images/jobs/site-preparation-1400.webp",
+  "images/jobs/about.webp",
+  "images/jobs/about-640.webp",
+  "images/jobs/about-960.webp",
+  "images/jobs/about-1400.webp",
+  "images/jobs/sand-before.webp",
+  "images/jobs/sand-before-640.webp",
+  "images/jobs/sand-before-960.webp",
+  "images/jobs/sand-before-1400.webp",
+  "images/jobs/sand-progress.webp",
+  "images/jobs/sand-progress-640.webp",
+  "images/jobs/sand-progress-960.webp",
+  "images/jobs/sand-progress-1400.webp",
+  "images/jobs/lot-before-a.webp",
+  "images/jobs/lot-before-a-640.webp",
+  "images/jobs/lot-before-a-960.webp",
+  "images/jobs/lot-before-a-1400.webp",
+  "images/jobs/lot-before-b.webp",
+  "images/jobs/lot-before-b-640.webp",
+  "images/jobs/lot-before-b-960.webp",
+  "images/jobs/lot-before-b-1400.webp",
 ];
 
 const pages = [

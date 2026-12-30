@@ -49,10 +49,13 @@ The Grok Build version can still run `/api/estimate`. The static files in `publi
 
 ## Job photos
 
-Replace these files to drop in real job photos. Keep the same filenames:
+Real job photos live in `images/jobs/` as WebP files. `scripts/prepare-job-photos.py` blurs readable house numbers, strips metadata, and writes the responsive sizes. Keep house numbers unreadable if a photo is replaced.
 
 - `images/jobs/hero.webp`
-- `images/jobs/tree-removal.webp`
 - `images/jobs/grading.webp`
 - `images/jobs/land-clearing.webp`
-- `images/jobs/demolition.webp`
+- `images/jobs/tree-removal.webp`
+- `images/jobs/gravel-driveway.webp`
+- `images/jobs/debris-removal.webp`
+- `images/jobs/site-preparation.webp`
+- `images/jobs/about.webp`

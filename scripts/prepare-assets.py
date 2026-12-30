@@ -26,13 +26,8 @@ def cover(im: Image.Image, size: tuple[int, int]) -> Image.Image:
     return resized.crop((left, top, left + target_w, top + target_h))
 
 
-jobs = {
-    "hero-jobsite.jpg": ("hero.webp", (1920, 1080), 78),
-    "tree-removal.jpg": ("tree-removal.webp", (1400, 788), 76),
-    "grading.jpg": ("grading.webp", (1400, 788), 76),
-    "land-clearing.jpg": ("land-clearing.webp", (1400, 788), 76),
-    "demolition.jpg": ("demolition.webp", (1400, 788), 76),
-}
+# Job photos now come from scripts/prepare-job-photos.py. Do not rebuild them from generated sources.
+jobs = {}
 
 for src_name, (dest_name, size, quality) in jobs.items():
     src = SRC / src_name

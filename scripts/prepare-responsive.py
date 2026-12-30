@@ -25,7 +25,14 @@ jobs = {
     "images/jobs/tree-removal.webp": [640, 960, 1400],
     "images/jobs/grading.webp": [640, 960, 1400],
     "images/jobs/land-clearing.webp": [640, 960, 1400],
-    "images/jobs/demolition.webp": [640, 960, 1400],
+    "images/jobs/gravel-driveway.webp": [640, 960, 1400],
+    "images/jobs/debris-removal.webp": [640, 960, 1400],
+    "images/jobs/site-preparation.webp": [640, 960, 1400],
+    "images/jobs/about.webp": [640, 960, 1400],
+    "images/jobs/sand-before.webp": [640, 960, 1400],
+    "images/jobs/sand-progress.webp": [640, 960, 1400],
+    "images/jobs/lot-before-a.webp": [640, 960, 1400],
+    "images/jobs/lot-before-b.webp": [640, 960, 1400],
 }
 
 for src_name, widths in jobs.items():
