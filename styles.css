@@ -354,7 +354,7 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 62% center;
 }
 
 .hero-photo::after {
@@ -537,11 +537,6 @@ p {
   align-items: stretch;
 }
 
-.service-card:has(figure) figure {
-  aspect-ratio: auto;
-  min-height: 240px;
-}
-
 .service-card:has(figure) .service-body {
   display: flex;
   flex-direction: column;
@@ -555,11 +550,114 @@ p {
   background: #d9d0c0;
 }
 
+.service-card:has(figure) figure {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: auto;
+  min-height: 240px;
+}
+
 .service-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+
+.service-card:has(figure) img {
+  flex: 1 1 auto;
+  min-height: 220px;
+}
+
+.service-card figcaption,
+.pair-card figcaption,
+.work-gallery figcaption,
+.about-photo figcaption {
+  margin: 0;
+  padding: 10px 12px 12px;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  background: var(--white);
+}
+
+.about-photo {
+  margin: 36px 0 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #1c1c18;
+}
+
+.about-photo img,
+.pair-card img,
+.work-gallery img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.about-photo img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.about-photo figcaption {
+  background: transparent;
+  color: var(--muted);
+  padding: 10px 0 0;
+}
+
+.pair-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.pair-card,
+.work-gallery figure {
+  margin: 0;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid #cfc4b2;
+  border-radius: 12px;
+}
+
+.pair-card h3 {
+  margin: 0;
+  padding: 16px 16px 0;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.pair-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 14px;
+}
+
+.pair-photos figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #d9d0c0;
+}
+
+.recent-work {
+  margin-top: 42px;
+}
+
+.work-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.work-gallery img {
+  height: 210px;
 }
 
 .service-body {
@@ -1218,8 +1316,20 @@ p {
   }
 
   .service-card:has(figure) figure {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: auto;
     min-height: 0;
+  }
+
+  .service-card:has(figure) img {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  .pair-grid,
+  .work-gallery,
+  .pair-photos {
+    grid-template-columns: 1fr;
   }
 
   .overview-grid {
@@ -1271,6 +1381,10 @@ p {
 
   .hero-grid {
     padding: 48px 0 36px;
+  }
+
+  .hero-photo img {
+    object-position: 78% center;
   }
 
   .hero h1 {
