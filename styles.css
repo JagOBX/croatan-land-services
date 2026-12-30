@@ -421,7 +421,7 @@ p {
 
 .overview-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
@@ -518,7 +518,7 @@ p {
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 20px;
 }
 
@@ -529,6 +529,23 @@ p {
   border-radius: 12px;
   box-shadow: 0 10px 28px rgba(40, 32, 20, 0.06);
   scroll-margin-top: 108px;
+}
+
+.service-card:has(figure) {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: stretch;
+}
+
+.service-card:has(figure) figure {
+  aspect-ratio: auto;
+  min-height: 240px;
+}
+
+.service-card:has(figure) .service-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .service-card figure {
@@ -705,9 +722,13 @@ p {
 
 .area-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.15fr;
+  grid-template-columns: 1fr 1fr;
   gap: 22px;
   align-items: stretch;
+}
+
+.area-note {
+  grid-column: 1 / -1;
 }
 
 .area-panel,
@@ -1191,8 +1212,14 @@ p {
 
   .service-grid,
   .form-row,
-  .choice-grid {
+  .choice-grid,
+  .service-card:has(figure) {
     grid-template-columns: 1fr;
+  }
+
+  .service-card:has(figure) figure {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
   }
 
   .overview-grid {
@@ -1282,7 +1309,6 @@ p {
 
   .estimate-form,
   .form-success {
-    order: -1;
     scroll-margin-bottom: 120px;
     padding-bottom: 36px;
   }

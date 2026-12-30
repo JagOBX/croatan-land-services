@@ -1,7 +1,7 @@
 {
   "name": "croatan-land-services",
   "private": true,
-  "description": "Marketing website for Croatan Land Services, Currituck County and the Outer Banks.",
+  "description": "Marketing website for Croatan Land Services LLC, based in Currituck County, North Carolina.",
   "engines": {
     "node": ">=18"
   },

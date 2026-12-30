@@ -1,15 +1,16 @@
 # Croatan Land Services
 
-Marketing website for Croatan Land Services, a veteran-owned and insured land contractor serving Currituck County and the Outer Banks. The site covers tree removal, grading, land clearing, and demolition, and it lets visitors call Tyler Smith or send a free estimate request.
+Marketing website for Croatan Land Services LLC, a locally owned, veteran-owned and insured land services company based in Currituck County, North Carolina. The site covers excavation, grading, land clearing, tree removal, stump grinding, demolition, gravel driveways, debris removal, and site preparation, and it lets visitors call Tyler Smith or request an estimate.
 
 ## Business details
 
 - Owner: Tyler Smith
-- Services: Tree Removal, Grading, Clearing, Demolition
+- Legal name: Croatan Land Services LLC
+- Services: Excavation, Grading, Land Clearing, Tree Removal, Stump Grinding, Demolition, Gravel Driveways, Debris Removal, Site Preparation
 - Phone: (252) 202-2264
 - Email: croatanlandservices@hotmail.com
-- Service area: Currituck County & Outer Banks, NC
-- Work types: Residential, Commercial, Subcontractor Work
+- Service area: Currituck County, the Outer Banks, northeastern North Carolina, and portions of southeastern Virginia
+- Customers: homeowners, property managers, general contractors, custom home builders, developers, and commercial clients
 
 ## Local preview
 
