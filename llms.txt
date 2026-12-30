@@ -19,4 +19,4 @@ Croatan Land Services LLC is owned by Tyler Smith. The company specializes in ex
 - [About](https://croatanlandservices.com/about): Tyler Smith is the owner and founder of Croatan Land Services LLC, based in Currituck County.
 - [Service area](https://croatanlandservices.com/service-area): Currituck County, the Outer Banks, northeastern North Carolina, and portions of southeastern Virginia.
 - [FAQ](https://croatanlandservices.com/faq): Official answers on services, estimates, permits, deposits, payment, utilities, and the service area.
-- [Estimate](https://croatanlandservices.com/estimate): Request an estimate from Croatan Land Services or call (252) 202-2264. A consultation fee may apply depending on location and complexity.
+- [Estimate](https://croatanlandservices.com/estimate): Request an estimate from Croatan Land Services or call (252) 202-2264. The estimate form emails the request to Croatan Land Services. A consultation fee may apply depending on location and complexity.
