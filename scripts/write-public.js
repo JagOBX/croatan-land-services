@@ -159,7 +159,7 @@ const services = [
   {
     name: "Demolition",
     id: "demolition",
-    description: "Croatan Land Services specializes in demolition, from small residential projects to larger demolition projects.",
+    description: "Croatan Land Services specializes in demolition and concrete removal, from small residential projects to larger demolition projects.",
   },
   {
     name: "Gravel Driveways",
