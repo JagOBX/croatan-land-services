@@ -472,7 +472,7 @@
   }
 
   // Paste the Featurable widget ID here. Leave it empty to use /reviews.json.
-  var FEATURABLE_WIDGET_ID = "";
+  var FEATURABLE_WIDGET_ID = "fb5ee11f-1d4b-459d-908d-5997fe97bfef";
   var FEATURABLE_ENDPOINT = "https://api.featurable.com/v1/widgets/";
   var REVIEW_TIMEOUT_MS = 3000;
 
@@ -503,13 +503,20 @@
 
   var reviewController = null;
 
+  function titleCase(word) {
+    return String(word || "").split("-").map(function (part) {
+      if (!part) return part;
+      return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
+    }).join("-");
+  }
+
   function shortName(name) {
     var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
     if (!parts.length) return "";
-    if (parts.length === 1) return parts[0];
+    if (parts.length === 1) return titleCase(parts[0]);
     var last = parts[parts.length - 1].replace(/\./g, "");
-    if (!last) return parts[0];
-    return parts[0] + " " + last.charAt(0).toUpperCase() + ".";
+    if (!last) return titleCase(parts[0]);
+    return titleCase(parts[0]) + " " + last.charAt(0).toUpperCase() + ".";
   }
 
   function ratingValue(value) {
@@ -521,6 +528,12 @@
     return isFinite(number) ? number : 0;
   }
 
+  function reviewTime(review) {
+    var value = review.createTime || review.updateTime || review.createdAt || review.date_added || review.date || "";
+    var time = Date.parse(value);
+    return isFinite(time) ? time : 0;
+  }
+
   function usableReviews(list) {
     return (list || []).map(function (review) {
       var text = String(review.text || review.comment || "").trim();
@@ -528,10 +541,13 @@
       return {
         name: name,
         rating: ratingValue(review.rating != null ? review.rating : review.starRating),
-        text: text
+        text: text,
+        time: review.time || reviewTime(review)
       };
     }).filter(function (review) {
       return review.rating >= 4 && review.text && review.name;
+    }).sort(function (a, b) {
+      return b.time - a.time;
     });
   }
 

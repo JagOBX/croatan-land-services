@@ -44,6 +44,10 @@ const required = [
   "images/jobs/about-640.webp",
   "images/jobs/sand-before-640.webp",
   "images/jobs/lot-before-a-640.webp",
+  "images/jobs/truck-and-trailer-640.webp",
+  "images/jobs/loader-beach-house-640.webp",
+  "images/jobs/driveway-loader-640.webp",
+  "images/jobs/sand-driveway-640.webp",
   "lib/estimate.js",
   "lib/db.js",
   "migrations/001_create_estimate_leads.sql",
@@ -207,6 +211,14 @@ if (!script.includes("phone_click") || !script.includes("estimate_form_submit") 
 }
 if (!script.includes("FEATURABLE_WIDGET_ID") || !script.includes("/reviews.json")) {
   console.error("Review loading is not wired to the Featurable widget ID and reviews.json.");
+  process.exit(1);
+}
+if (!script.includes('var FEATURABLE_WIDGET_ID = "fb5ee11f-1d4b-459d-908d-5997fe97bfef";')) {
+  console.error("script.js must set the Featurable widget ID.");
+  process.exit(1);
+}
+if (!html.includes('id="featurable-brand"') || !html.includes("Powered by")) {
+  console.error("Homepage must include the Powered by Featurable credit.");
   process.exit(1);
 }
 if (fs.existsSync(path.join(root, ".github", "workflows"))) {

@@ -44,7 +44,7 @@ const services = [
     copy: [
       "Croatan Land Services specializes in grading, including gravel driveway grading.",
     ],
-    photo: jobPhoto("grading", "Wooded lot after clearing and grading, with track marks in the sandy soil", 1400, 1050),
+    photo: jobPhoto("loader-beach-house", "Compact track loader parked beside a yellow raised beach house after grading", 1400, 1050),
     faqs: ["gravel", "estimates", "cost", "deposit", "start"],
   },
   {
@@ -115,6 +115,7 @@ const services = [
     copy: [
       "We offer debris removal, hauling, disposal and site cleanup. These services can be incorporated into your project estimate.",
     ],
+    photo: jobPhoto("sand-driveway", "Sand-covered driveway under a raised beach house after debris removal", 1400, 1050),
     faqs: ["debris", "estimates", "cost", "start"],
   },
   {
@@ -126,7 +127,7 @@ const services = [
     copy: [
       "Croatan Land Services provides general site preparation, from small residential projects to larger site preparation and commercial projects.",
     ],
-    photo: jobPhoto("site-preparation", "Driveway under live oaks before site work", 1400, 1866),
+    photo: jobPhoto("driveway-loader", "Concrete driveway between beach houses with a compact track loader during site preparation", 1400, 1050),
     faqs: ["contractors", "size", "permits", "utilities", "start"],
   },
 ];

@@ -61,14 +61,14 @@ Tyler will create a Featurable widget for the Google Business Profile and send t
 Paste that ID in `script.js`, on the line that starts with `var FEATURABLE_WIDGET_ID`. It is the only place the ID is stored.
 
 ```js
-var FEATURABLE_WIDGET_ID = "";
+var FEATURABLE_WIDGET_ID = "fb5ee11f-1d4b-459d-908d-5997fe97bfef";
 ```
 
-Leave the quotes in place and put the ID between them, for example `var FEATURABLE_WIDGET_ID = "paste-the-id-here";`. Then rebuild and publish the site. Until an ID is pasted, the carousel keeps using `reviews.json`.
+Leave the quotes in place and put the ID between them. Then rebuild and publish the site. If the ID is empty, the carousel keeps using `reviews.json`.
 
 The site requests `GET https://api.featurable.com/v1/widgets/{widgetId}`. That is the public widget JSON endpoint. The docs URL `https://featurable.com/api/v1/widgets/{widgetId}` redirects there. No Featurable API key is used in the browser.
 
-The free plan does not require the branded Featurable embed. It does require the "Powered by Featurable" credit, because removing that credit is a paid feature. When the carousel is showing Featurable reviews, the page shows "Powered by Featurable" under the reviews heading. The free plan allows 1 widget, 15 reviews, and 1 Google Business Profile.
+The free plan does not require the branded Featurable embed. It does require the "Powered by Featurable" credit, because removing that credit is a paid feature. When the carousel is showing Featurable reviews, the page shows a small "Powered by Featurable" link under the carousel. The free plan allows 1 widget, 15 reviews, and 1 Google Business Profile.
 
 ### reviews.json
 
@@ -101,7 +101,7 @@ The free plan does not require the branded Featurable embed. It does require the
 
 ## Job photos
 
-Real job photos live in `images/jobs/` as WebP files. `scripts/prepare-job-photos.py` blurs readable house numbers, strips metadata, and writes the responsive sizes. Keep house numbers unreadable if a photo is replaced.
+Real job photos live in `images/jobs/` as WebP files. `scripts/prepare-job-photos.py` inpaints readable house numbers, plates, and private signs, strips metadata, and writes the responsive sizes. Keep house numbers unreadable if a photo is replaced.
 
 - `images/jobs/hero.webp`
 - `images/jobs/grading.webp`
@@ -111,3 +111,7 @@ Real job photos live in `images/jobs/` as WebP files. `scripts/prepare-job-photo
 - `images/jobs/debris-removal.webp`
 - `images/jobs/site-preparation.webp`
 - `images/jobs/about.webp`
+- `images/jobs/truck-and-trailer.webp`
+- `images/jobs/loader-beach-house.webp`
+- `images/jobs/driveway-loader.webp`
+- `images/jobs/sand-driveway.webp`

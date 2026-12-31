@@ -33,6 +33,10 @@ jobs = {
     "images/jobs/sand-progress.webp": [640, 800, 960, 1400],
     "images/jobs/lot-before-a.webp": [640, 800, 960, 1400],
     "images/jobs/lot-before-b.webp": [640, 800, 960, 1400],
+    "images/jobs/truck-and-trailer.webp": [640, 800, 960, 1400],
+    "images/jobs/loader-beach-house.webp": [640, 800, 960, 1400],
+    "images/jobs/driveway-loader.webp": [640, 800, 960, 1400],
+    "images/jobs/sand-driveway.webp": [640, 800, 960, 1400],
 }
 
 for src_name, widths in jobs.items():
