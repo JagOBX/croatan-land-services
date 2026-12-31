@@ -516,6 +516,17 @@ p {
   margin-bottom: 40px;
 }
 
+.recent-work-head,
+.recent-work-lede {
+  max-width: none;
+}
+
+@media (min-width: 1024px) {
+  .recent-work-lede {
+    white-space: nowrap;
+  }
+}
+
 .service-grid {
   display: grid;
   grid-template-columns: 1fr;
