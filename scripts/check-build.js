@@ -102,6 +102,27 @@ if (hits.length) {
 }
 
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const notFound = fs.readFileSync(path.join(root, "404.html"), "utf8");
+for (const [label, source] of [["index.html", html], ["404.html", notFound]]) {
+  if (!source.includes("GTM-P92P2ZL4") || !source.includes("gtm.start") || !source.includes("googletagmanager.com/ns.html?id=GTM-P92P2ZL4")) {
+    console.error(label + " is missing the Google Tag Manager snippet.");
+    process.exit(1);
+  }
+  if ((source.match(/googletagmanager\.com\/gtm\.js/g) || []).length !== 1) {
+    console.error(label + " must load the Google Tag Manager script once.");
+    process.exit(1);
+  }
+  const gtagAt = source.indexOf("function gtag()");
+  const snippetAt = source.indexOf("gtm.start");
+  if (gtagAt === -1 || snippetAt === -1 || gtagAt > snippetAt) {
+    console.error(label + " must define gtag() before the Google Tag Manager snippet.");
+    process.exit(1);
+  }
+  if (!/<body[^>]*>\s*<!-- Google Tag Manager \(noscript\) -->/.test(source)) {
+    console.error(label + " must place the Google Tag Manager noscript iframe right after <body>.");
+    process.exit(1);
+  }
+}
 const requiredCopy = [
   "Croatan Land Services",
   "Croatan Land Services LLC",
@@ -152,6 +173,10 @@ if (foundClaims.length) {
 }
 
 const script = fs.readFileSync(path.join(root, "script.js"), "utf8");
+if (!script.includes("phone_click") || !script.includes("estimate_form_submit") || !script.includes("email_click")) {
+  console.error("Tracking events are missing from script.js.");
+  process.exit(1);
+}
 if (!script.includes("https://api.web3forms.com/submit")) {
   console.error("Estimate form is not wired to Web3Forms.");
   process.exit(1);
