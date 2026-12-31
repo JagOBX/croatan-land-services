@@ -1479,10 +1479,11 @@ p {
 .reviews-head {
   max-width: none;
   margin-bottom: 28px;
+  text-align: center;
 }
 
 .reviews .review-lede {
-  margin: 12px 0 0;
+  margin: 12px auto 0;
   max-width: 46ch;
   color: var(--muted);
 }
@@ -1507,7 +1508,9 @@ p {
 
 .review-viewport {
   position: relative;
-  min-height: 256px;
+  display: flex;
+  align-items: stretch;
+  min-height: 156px;
   overflow: hidden;
   background: var(--ink-3);
   border: 1px solid var(--line);
@@ -1515,8 +1518,14 @@ p {
 }
 
 .review-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
   margin: 0;
   padding: 28px 28px 24px;
+  text-align: center;
   opacity: 1;
   transform: translateX(0);
   transition: opacity 0.45s ease, transform 0.45s ease;
@@ -1534,6 +1543,7 @@ p {
 
 .review-slide blockquote {
   margin: 0;
+  width: 100%;
 }
 
 .review-slide blockquote p {
@@ -1541,14 +1551,18 @@ p {
   color: var(--cream);
   font-size: 1.12rem;
   line-height: 1.55;
+  text-align: center;
 }
 
 .review-slide figcaption {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 6px 14px;
   align-items: baseline;
+  width: 100%;
   margin-top: 18px;
+  text-align: center;
 }
 
 .review-name {
@@ -1557,11 +1571,13 @@ p {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  text-align: center;
 }
 
 .review-source {
   color: var(--tan-2);
   font-size: 0.95rem;
+  text-align: center;
 }
 
 .review-controls {
@@ -1622,6 +1638,7 @@ p {
 .review-google {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
   margin: 22px 0 0;
 }
@@ -1936,7 +1953,7 @@ p {
   }
 
   .review-viewport {
-    min-height: 320px;
+    min-height: 268px;
   }
 
   .review-slide {
@@ -2568,6 +2585,6 @@ p {
     <a href="/estimate" data-tab="estimate">Estimate</a>
   </div>
 
-  <script src="/script.js?v=1266407" defer></script>
+  <script src="/script.js?v=c1a6786" defer></script>
 </body>
 </html>
