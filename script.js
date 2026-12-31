@@ -202,6 +202,7 @@
   });
 
   window.addEventListener("popstate", function () {
+    if (!document.getElementById("view-home")) return;
     closeMenu();
     var next = viewFromLocation();
     if (!document.getElementById("view-" + next)) {
@@ -212,6 +213,7 @@
   });
 
   window.addEventListener("hashchange", function () {
+    if (!document.getElementById("view-home")) return;
     var hash = String(location.hash || "").replace(/^#/, "");
     if (!hash || hash === "main" || hash === "top") return;
     if (views.indexOf(hash) === -1) return;
@@ -219,16 +221,49 @@
     goToView(hash, true);
   });
 
-  var initial = viewFromLocation();
-  var initialHash = String(location.hash || "").replace(/^#/, "");
-  if (location.hash && location.hash !== "#main" && views.indexOf(initialHash) !== -1) {
-    history.replaceState({ view: initial }, "", paths[initial]);
+  if (document.getElementById("view-home")) {
+    var initial = viewFromLocation();
+    var initialHash = String(location.hash || "").replace(/^#/, "");
+    if (location.hash && location.hash !== "#main" && views.indexOf(initialHash) !== -1) {
+      history.replaceState({ view: initial }, "", paths[initial]);
+    }
+    showView(initial, { focus: false, scroll: !location.hash || location.hash === "#main" });
+    if (location.hash && location.hash !== "#main" && views.indexOf(initialHash) === -1) {
+      var anchor = document.getElementById(initialHash);
+      if (anchor) anchor.scrollIntoView({ block: "start" });
+    }
   }
-  showView(initial, { focus: false, scroll: !location.hash || location.hash === "#main" });
-  if (location.hash && location.hash !== "#main" && views.indexOf(initialHash) === -1) {
-    var anchor = document.getElementById(initialHash);
-    if (anchor) anchor.scrollIntoView({ block: "start" });
+
+  function clickLocation(link) {
+    if (link.closest(".mobile-bar")) return "sticky_bar";
+    if (link.closest(".site-header, .topbar")) return "header";
+    if (link.closest(".site-footer")) return "footer";
+    if (link.closest(".hero")) return "hero";
+    if (link.closest(".estimate, .contact-stack, .form-success, .estimate-intro")) return "contact";
+    return "other";
   }
+
+  function pushDataLayer(payload) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(payload);
+  }
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest("a[href]");
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (href.indexOf("tel:") === 0) {
+      pushDataLayer({
+        event: "phone_click",
+        phone_number: "+12522022264",
+        click_location: clickLocation(link)
+      });
+      return;
+    }
+    if (href.indexOf("mailto:") === 0) {
+      pushDataLayer({ event: "email_click" });
+    }
+  });
 
   function selectedServices() {
     return Array.prototype.map.call(
@@ -408,6 +443,11 @@
               body = {};
             }
             if (body && body.success === true) {
+              pushDataLayer({
+                event: "estimate_form_submit",
+                form_name: "estimate",
+                service: lead.services.join(", ")
+              });
               return { outcome: "sent" };
             }
             return { outcome: "error", message: web3formsError(body) };
