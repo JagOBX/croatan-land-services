@@ -317,36 +317,28 @@ p {
   text-decoration: none;
 }
 
-.brand-compact {
-  display: flex;
+.brand-badge,
+.logo-badge {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  background: #fff;
+  border-radius: 12px;
+  line-height: 0;
 }
 
-.brand-compact img {
-  height: 52px;
+.brand-badge {
+  padding: 5px 7px;
+}
+
+.brand-badge img {
+  display: block;
+  height: 74px;
   width: auto;
 }
 
-.brand-compact strong,
-.brand-compact em {
-  display: block;
-  font-family: "Oswald", sans-serif;
-  font-style: normal;
-  text-transform: uppercase;
-  line-height: 1;
-}
-
-.brand-compact strong {
-  font-size: 1.28rem;
-  letter-spacing: 0.06em;
-}
-
-.brand-compact em {
-  margin-top: 3px;
-  color: var(--tan);
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
+.logo-badge {
+  padding: 10px 12px;
+  margin-bottom: 16px;
 }
 
 .nav {
@@ -1037,9 +1029,12 @@ p {
 }
 
 .cred-brand img {
-  width: min(180px, 100%);
+  display: block;
+  width: min(240px, 100%);
   height: auto;
   margin: 0 auto 12px;
+  background: #fff;
+  border-radius: 12px;
 }
 
 .cred-name {
@@ -1421,10 +1416,10 @@ p {
 }
 
 .footer-logo {
+  display: block;
   width: min(280px, 100%);
   height: auto;
-  aspect-ratio: 280 / 176;
-  margin-bottom: 16px;
+  aspect-ratio: 280 / 192;
 }
 
 .site-footer h2 {
@@ -1653,8 +1648,12 @@ p {
     padding: 8px 0;
   }
 
-  .brand-compact img {
-    height: 46px;
+  .brand-badge {
+    padding: 4px 5px;
+  }
+
+  .brand-badge img {
+    height: 56px;
   }
 
   .header-call {
@@ -1809,12 +1808,8 @@ p {
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/" data-tab="home" aria-label="Croatan Land Services home">
-        <span class="brand-compact">
-          <img src="/images/logo-mark-dark.webp" alt="" width="240" height="77">
-          <span>
-            <strong>Croatan</strong>
-            <em>Land Services</em>
-          </span>
+        <span class="brand-badge">
+          <img src="/images/logo-header.png" alt="Croatan Land Services" width="292" height="200">
         </span>
       </a>
       <nav class="nav" id="site-nav" aria-label="Primary">
@@ -1848,7 +1843,9 @@ p {
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <img class="footer-logo" src="/images/logo-dark-280.webp" srcset="/images/logo-dark-280.webp 280w, /images/logo-dark-560.webp 560w" sizes="280px" alt="Croatan Land Services" width="280" height="176" loading="lazy" decoding="async">
+        <span class="logo-badge">
+          <img class="footer-logo" src="/images/logo-280.png" srcset="/images/logo-280.png 280w, /images/logo-560.png 560w" sizes="280px" alt="Croatan Land Services" width="280" height="192" loading="lazy" decoding="async">
+        </span>
         <p>Croatan Land Services LLC is a locally owned, veteran-owned and insured land services company based in Currituck County, North Carolina.</p>
         <p class="footer-badge">Veteran Owned &amp; Insured</p>
       </div>
@@ -1884,6 +1881,6 @@ p {
     <a href="/estimate">Estimate</a>
   </div>
 
-  <script src="/script.js?v=974e544" defer></script>
+  <script src="/script.js?v=5cd1417" defer></script>
 </body>
 </html>

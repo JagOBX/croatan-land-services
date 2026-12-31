@@ -288,36 +288,28 @@ p {
   text-decoration: none;
 }
 
-.brand-compact {
-  display: flex;
+.brand-badge,
+.logo-badge {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  background: #fff;
+  border-radius: 12px;
+  line-height: 0;
 }
 
-.brand-compact img {
-  height: 52px;
+.brand-badge {
+  padding: 5px 7px;
+}
+
+.brand-badge img {
+  display: block;
+  height: 74px;
   width: auto;
 }
 
-.brand-compact strong,
-.brand-compact em {
-  display: block;
-  font-family: "Oswald", sans-serif;
-  font-style: normal;
-  text-transform: uppercase;
-  line-height: 1;
-}
-
-.brand-compact strong {
-  font-size: 1.28rem;
-  letter-spacing: 0.06em;
-}
-
-.brand-compact em {
-  margin-top: 3px;
-  color: var(--tan);
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
+.logo-badge {
+  padding: 10px 12px;
+  margin-bottom: 16px;
 }
 
 .nav {
@@ -1008,9 +1000,12 @@ p {
 }
 
 .cred-brand img {
-  width: min(180px, 100%);
+  display: block;
+  width: min(240px, 100%);
   height: auto;
   margin: 0 auto 12px;
+  background: #fff;
+  border-radius: 12px;
 }
 
 .cred-name {
@@ -1392,10 +1387,10 @@ p {
 }
 
 .footer-logo {
+  display: block;
   width: min(280px, 100%);
   height: auto;
-  aspect-ratio: 280 / 176;
-  margin-bottom: 16px;
+  aspect-ratio: 280 / 192;
 }
 
 .site-footer h2 {
@@ -1624,8 +1619,12 @@ p {
     padding: 8px 0;
   }
 
-  .brand-compact img {
-    height: 46px;
+  .brand-badge {
+    padding: 4px 5px;
+  }
+
+  .brand-badge img {
+    height: 56px;
   }
 
   .header-call {
