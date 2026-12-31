@@ -68,7 +68,7 @@ Leave the quotes in place and put the ID between them. Then rebuild and publish 
 
 The site requests `GET https://api.featurable.com/v1/widgets/{widgetId}`. That is the public widget JSON endpoint. The docs URL `https://featurable.com/api/v1/widgets/{widgetId}` redirects there. No Featurable API key is used in the browser.
 
-The free plan does not require the branded Featurable embed. It does require the "Powered by Featurable" credit, because removing that credit is a paid feature. When the carousel is showing Featurable reviews, the page shows a small "Powered by Featurable" link under the carousel. The free plan allows 1 widget, 15 reviews, and 1 Google Business Profile.
+The free plan does not require the branded Featurable embed. It does require the "Reviews powered by Featurable" credit, because removing that credit is a paid feature. The page shows a small "Reviews powered by Featurable" link under the carousel. The free plan allows 1 widget, 15 reviews, and 1 Google Business Profile.
 
 ### reviews.json
 

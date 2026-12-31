@@ -217,8 +217,8 @@ if (!script.includes('var FEATURABLE_WIDGET_ID = "fb5ee11f-1d4b-459d-908d-5997fe
   console.error("script.js must set the Featurable widget ID.");
   process.exit(1);
 }
-if (!html.includes('id="featurable-brand"') || !html.includes("Powered by")) {
-  console.error("Homepage must include the Powered by Featurable credit.");
+if (!html.includes('id="featurable-brand"') || !html.includes("Reviews powered by Featurable")) {
+  console.error("Homepage must include the Reviews powered by Featurable credit.");
   process.exit(1);
 }
 if (fs.existsSync(path.join(root, ".github", "workflows"))) {
