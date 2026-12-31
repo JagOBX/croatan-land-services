@@ -20,6 +20,7 @@ const required = [
   "cursor-app.json",
   "images/logo.png",
   "images/logo-header.png",
+  "images/logo-header.webp",
   "images/logo-square.png",
   "images/logo-landscape.png",
   "fonts/barlow-400.woff2",

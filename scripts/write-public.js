@@ -33,6 +33,7 @@ const fonts = [
 const images = [
   "images/logo.png",
   "images/logo-header.png",
+  "images/logo-header.webp",
   "images/logo-280.png",
   "images/logo-560.png",
   "images/logo-square.png",
