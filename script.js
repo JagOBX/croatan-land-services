@@ -840,10 +840,10 @@
   if (document.querySelector("#review-carousel")) {
     loadReviews().then(function (payload) {
       if (!payload) return;
-      setFeaturableBrand(!!payload.branding);
+      setFeaturableBrand(true);
       if (reviewController) reviewController.replaceReviews(payload.reviews);
     }).catch(function () {
-      setFeaturableBrand(false);
+      setFeaturableBrand(true);
     });
   }
 

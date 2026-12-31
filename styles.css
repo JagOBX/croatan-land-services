@@ -1441,7 +1441,7 @@ p {
 .review-attrib {
   margin: 14px 0 0;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.75rem;
   letter-spacing: 0.01em;
   text-align: center;
 }
