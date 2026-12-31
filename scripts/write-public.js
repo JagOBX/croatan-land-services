@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { execSync } = require("child_process");
-const { writePages, renderProjects, sitemapXml, llmsText } = require("./render-pages");
+const { writePages, sitemapXml, llmsText } = require("./render-pages");
 
 const root = path.join(__dirname, "..");
 const out = path.join(root, "public");
@@ -22,7 +22,6 @@ const files = [
   "llms.txt",
   "404.html",
   "reviews.json",
-  "projects.json",
   "CREDITS.md",
 ];
 
@@ -418,9 +417,6 @@ for (const file of fs.readdirSync(areaDir)) {
 const source = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const page of pages) {
   let html = pageHtml(source, page);
-  if (page.view === "home") {
-    html = html.replace(/<!-- recent-projects -->[\s\S]*?<!-- \/recent-projects -->/, renderProjects(root));
-  }
   const destDir = page.dir ? path.join(out, page.dir) : out;
   fs.mkdirSync(destDir, { recursive: true });
   fs.writeFileSync(path.join(destDir, "index.html"), html);
@@ -434,6 +430,38 @@ fs.writeFileSync(path.join(root, "llms.txt"), llmsText());
 
 if (!fs.existsSync(path.join(out, "index.html"))) {
   console.error("Build did not write public/index.html");
+  process.exit(1);
+}
+
+const ratingPatterns = [
+  /5-star/i,
+  /5 star/i,
+  /five-star/i,
+  /five star/i,
+  /5\.0/,
+  /★/,
+  /out of 5 stars/i,
+  /data-review-summary/,
+  /review-stars/,
+  /review-score/,
+  /\b\d+\s+reviews\b/i,
+];
+const ratingHits = [];
+function walkHtml(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkHtml(full);
+    else if (entry.name.endsWith(".html") || entry.name === "script.js" || entry.name === "styles.css" || entry.name === "llms.txt") {
+      const text = fs.readFileSync(full, "utf8");
+      for (const pattern of ratingPatterns) {
+        if (pattern.test(text)) ratingHits.push(`${path.relative(out, full)}: ${pattern}`);
+      }
+    }
+  }
+}
+walkHtml(out);
+if (ratingHits.length) {
+  console.error("Built pages still contain star-rating or review-count wording:\n" + ratingHits.join("\n"));
   process.exit(1);
 }
 

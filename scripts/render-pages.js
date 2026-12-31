@@ -298,7 +298,7 @@ function trustStrip() {
   return `<ul class="trust-strip" aria-label="Company details">
             <li>Veteran-owned</li>
             <li>Fully insured</li>
-            <li><span data-review-summary>5.0 on Google</span></li>
+            <li>Highly rated on Google</li>
             <li>25% deposit / 75% on completion</li>
             <li>Cash, checks and cards accepted</li>
           </ul>`;
@@ -571,30 +571,6 @@ function townMain(town, photo) {
       </section>`;
 }
 
-function renderProjects(root) {
-  const data = JSON.parse(fs.readFileSync(path.join(root, "projects.json"), "utf8"));
-  const items = (data.projects || []).map((project) => {
-    const date = project.date ? `<p class="project-date">${escapeHtml(project.date)}</p>` : "";
-    return `<article class="project-card">
-              <h3>${escapeHtml(project.title)}</h3>
-              ${date}
-              <p>${escapeHtml(project.summary)}</p>
-              <p><a href="${escapeHtml(project.url)}" target="_blank" rel="noopener">View the Google profile</a></p>
-            </article>`;
-  }).join("\n            ");
-  return `<section class="section projects" aria-labelledby="projects-heading">
-        <div class="wrap">
-          <div class="sec-head">
-            <p class="eyebrow">Recent projects</p>
-            <h2 id="projects-heading">Recent projects</h2>
-          </div>
-          <div class="project-list">
-            ${items}
-          </div>
-        </div>
-      </section>`;
-}
-
 function writePages(root, out, source, version, withAssetVersion) {
   for (const service of services) {
     const preload = service.photo
@@ -691,7 +667,6 @@ module.exports = {
   services,
   towns,
   writePages,
-  renderProjects,
   sitemapXml,
   llmsText,
   trustStrip,

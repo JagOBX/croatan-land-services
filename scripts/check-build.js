@@ -48,7 +48,6 @@ const required = [
   "lib/db.js",
   "migrations/001_create_estimate_leads.sql",
   "reviews.json",
-  "projects.json",
   "CREDITS.md",
   "images/areas/moyock-640.webp",
   "images/areas/martins-point-640.webp",
@@ -262,6 +261,43 @@ if (!sitemap.includes("https://croatanlandservices.com/") || !sitemap.includes("
 }
 if (html.includes("sameAs")) {
   console.error("Business schema should leave sameAs out until an outside profile is confirmed.");
+  process.exit(1);
+}
+
+const ratingSources = [
+  "index.html",
+  "404.html",
+  "script.js",
+  "styles.css",
+  "scripts/render-pages.js",
+  "llms.txt",
+];
+const ratingPatterns = [
+  /5-star/i,
+  /5 star/i,
+  /five-star/i,
+  /five star/i,
+  /5\.0/,
+  /★/,
+  /out of 5 stars/i,
+  /data-review-summary/,
+  /review-stars/,
+  /review-score/,
+  /\b\d+\s+reviews\b/i,
+];
+const ratingHits = [];
+for (const file of ratingSources) {
+  const text = fs.readFileSync(path.join(root, file), "utf8");
+  for (const pattern of ratingPatterns) {
+    if (pattern.test(text)) ratingHits.push(`${file}: ${pattern}`);
+  }
+}
+if (ratingHits.length) {
+  console.error("Remove star-rating and review-count wording from site copy:\n" + ratingHits.join("\n"));
+  process.exit(1);
+}
+if (!html.includes("Highly rated on Google")) {
+  console.error("Trust strip copy must use durable wording such as Highly rated on Google.");
   process.exit(1);
 }
 

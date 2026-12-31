@@ -52,7 +52,7 @@ The homepage carousel reads Google reviews in this order:
 1. If a Featurable widget ID is set, the page requests that widget.
 2. If the ID is empty, the request fails, or the request takes longer than about 3 seconds, the carousel uses `/reviews.json`.
 
-Only reviews with a rating of 4 or higher and non-empty text are shown. Review text is shown as written. Names are shown as a first name and last initial. The "5.0 on Google, N reviews" line updates from the live summary when that data loads.
+Only reviews with a rating of 4 or higher and non-empty text are shown. Review text is shown as written. Names are shown as a first name and last initial. The page does not show a star rating total or a review count.
 
 ### Paste the Featurable widget ID
 
@@ -68,7 +68,7 @@ Leave the quotes in place and put the ID between them, for example `var FEATURAB
 
 The site requests `GET https://api.featurable.com/v1/widgets/{widgetId}`. That is the public widget JSON endpoint. The docs URL `https://featurable.com/api/v1/widgets/{widgetId}` redirects there. No Featurable API key is used in the browser.
 
-The free plan does not require the branded Featurable embed. It does require the "Powered by Featurable" credit, because removing that credit is a paid feature. When the carousel is showing Featurable reviews, the page shows "Powered by Featurable" under the Google rating line. The free plan allows 1 widget, 15 reviews, and 1 Google Business Profile.
+The free plan does not require the branded Featurable embed. It does require the "Powered by Featurable" credit, because removing that credit is a paid feature. When the carousel is showing Featurable reviews, the page shows "Powered by Featurable" under the reviews heading. The free plan allows 1 widget, 15 reviews, and 1 Google Business Profile.
 
 ### reviews.json
 
