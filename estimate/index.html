@@ -461,6 +461,18 @@ p {
   box-shadow: 0 6px 0 var(--tan-dk);
 }
 
+.btn-gold-outline {
+  border-color: var(--tan);
+  color: var(--cream);
+  background: transparent;
+}
+
+.btn-gold-outline:hover {
+  background: var(--tan);
+  color: var(--ink);
+  text-decoration: none;
+}
+
 .btn-ghost {
   border-color: #c9c0ae;
   color: var(--cream);
@@ -548,9 +560,10 @@ p {
 }
 
 .pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 1.8vw, 10px);
+  width: min(100%, 34rem);
   margin: 20px 0 0;
   padding: 0;
   list-style: none;
@@ -560,9 +573,12 @@ p {
   border: 1px solid var(--line);
   background: var(--ink-2);
   border-radius: 999px;
-  padding: 8px 14px;
+  padding: clamp(6px, 1.5vw, 8px) clamp(6px, 2.2vw, 14px);
   color: var(--cream);
-  font-size: 0.88rem;
+  font-size: clamp(0.62rem, 2.55vw, 0.88rem);
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .section {
@@ -1430,10 +1446,10 @@ p {
   margin-bottom: 28px;
 }
 
-.reviews .review-score {
+.reviews .review-lede {
   margin: 12px 0 0;
-  color: var(--tan-2);
-  font-weight: 600;
+  max-width: 46ch;
+  color: var(--muted);
 }
 
 .review-attrib {
@@ -1476,14 +1492,6 @@ p {
 .review-slide.is-entering {
   opacity: 0;
   transform: translateX(18px);
-}
-
-.review-stars {
-  margin: 0 0 12px;
-  color: var(--tan);
-  font-size: 1.35rem;
-  letter-spacing: 0.14em;
-  line-height: 1;
 }
 
 .review-slide blockquote {
@@ -1574,6 +1582,9 @@ p {
 }
 
 .review-google {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin: 22px 0 0;
 }
 
@@ -1935,12 +1946,6 @@ p {
 
   .pills {
     margin-top: 12px;
-    gap: 8px;
-  }
-
-  .pills li {
-    padding: 6px 12px;
-    font-size: 0.82rem;
   }
 
   .estimate-grid {
@@ -2019,10 +2024,6 @@ p {
   }
 }
 
-.projects {
-  background: var(--ink);
-}
-
 .ba-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2033,10 +2034,6 @@ p {
   margin: 0 0 12px;
   color: var(--text);
   font-size: 1.05rem;
-}
-
-.projects .project-card h3 {
-  color: var(--cream);
 }
 
 .ba-frame {
@@ -2146,32 +2143,10 @@ p {
   outline-color: #3f3118;
 }
 
-.project-list {
-  display: grid;
-  gap: 16px;
-}
-
-.project-card {
-  padding: 22px 22px 8px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--ink-3);
-}
-
-.project-card p {
-  color: var(--muted);
-}
-
-.project-date {
-  margin-top: 0;
-  color: var(--tan-2) !important;
-  font-weight: 600;
-}
-
 .trust-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
   list-style: none;
   margin: 18px 0 0;
   padding: 0;
@@ -2184,6 +2159,33 @@ p {
   background: var(--white);
   color: var(--text);
   font-size: 0.92rem;
+  text-align: center;
+}
+
+@media (max-width: 979px) {
+  .trust-strip li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 539px) {
+  .trust-strip li {
+    padding: 6px 8px;
+    font-size: clamp(0.68rem, 2.8vw, 0.8rem);
+    line-height: 1.25;
+  }
+}
+
+@media (min-width: 980px) {
+  .trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+
+  .trust-strip li {
+    text-align: left;
+  }
 }
 
 .cta-band .trust-strip {
@@ -2399,7 +2401,7 @@ p {
             <ul class="trust-strip" aria-label="Company details">
               <li>Veteran-owned</li>
               <li>Fully insured</li>
-              <li><span data-review-summary>5.0 on Google</span></li>
+              <li>Highly rated on Google</li>
               <li>25% deposit / 75% on completion</li>
               <li>Cash, checks and cards accepted</li>
             </ul>
@@ -2547,6 +2549,6 @@ p {
     </style>
   </noscript>
 
-  <script src="/script.js?v=98a42f6" defer></script>
+  <script src="/script.js?v=2bf3779" defer></script>
 </body>
 </html>
