@@ -227,6 +227,11 @@
       var anchor = document.getElementById(initialHash);
       if (anchor) anchor.scrollIntoView({ block: "start" });
     }
+  } else {
+    var staticView = document.body.getAttribute("data-view");
+    if (staticView && document.getElementById("view-" + staticView)) {
+      showView(staticView, { focus: false, scroll: false });
+    }
   }
 
   function clickLocation(link) {
