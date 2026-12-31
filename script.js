@@ -463,6 +463,208 @@
     });
   }
 
+  // Customer reviews shown on the homepage.
+  // To add a review, append an object with name, rating, and the exact quote.
+  // Only reviews with rating >= 4 are rendered, so a lower rating never appears.
+  var reviews = [
+    {
+      name: "David T.",
+      rating: 5,
+      text: "Croatan Land Services performed site clearing and grading. Tyler has a great eye! Call him and let him know what you need and he will fix you up for a reasonable price!"
+    },
+    {
+      name: "Jerrileigh S.",
+      rating: 5,
+      text: "Croatan Land Services were very professional, efficient, courteous and helpful. I highly recommend them for any property issues and improvements!"
+    },
+    {
+      name: "Amanda R.",
+      rating: 5,
+      text: "Tyler did a great job getting rid of the giant dead tree in our backyard! He was affordable, friendly, and thorough. He even took the time to rehome some baby squirrels we found in the trunk. We highly recommend Croatan Land Services and will definitely use him again if needed in the future!"
+    },
+    {
+      name: "Alison D.",
+      rating: 5,
+      text: "Our experience with Croatan Land Services was outstanding.  Tyler was professional, thorough, and communicated our choices clearly. We will definitely use them again."
+    }
+  ];
+
+  function initReviews() {
+    var carousel = document.getElementById("review-carousel");
+    var viewport = document.getElementById("review-viewport");
+    var dots = document.getElementById("review-dots");
+    var prev = document.getElementById("review-prev");
+    var next = document.getElementById("review-next");
+    if (!carousel || !viewport || !dots || !prev || !next) return;
+
+    var visible = reviews.filter(function (review) {
+      return review.rating >= 4;
+    });
+    if (!visible.length) {
+      carousel.hidden = true;
+      return;
+    }
+
+    var index = 0;
+    var timer = 0;
+    var busy = false;
+    var hovering = false;
+    var focused = false;
+    var touching = false;
+    var touchX = 0;
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function slideMarkup(review) {
+      var figure = document.createElement("figure");
+      figure.className = "review-slide";
+      var stars = document.createElement("p");
+      stars.className = "review-stars";
+      stars.setAttribute("aria-hidden", "true");
+      stars.textContent = "★★★★★";
+      var starLabel = document.createElement("p");
+      starLabel.className = "visually-hidden";
+      starLabel.textContent = review.rating + " out of 5 stars";
+      var quote = document.createElement("blockquote");
+      var quoteText = document.createElement("p");
+      quoteText.textContent = review.text;
+      quote.appendChild(quoteText);
+      var caption = document.createElement("figcaption");
+      var name = document.createElement("span");
+      name.className = "review-name";
+      name.textContent = review.name;
+      var source = document.createElement("span");
+      source.className = "review-source";
+      source.textContent = "Google review";
+      caption.appendChild(name);
+      caption.appendChild(source);
+      figure.appendChild(stars);
+      figure.appendChild(starLabel);
+      figure.appendChild(quote);
+      figure.appendChild(caption);
+      return figure;
+    }
+
+    function renderDots() {
+      dots.textContent = "";
+      visible.forEach(function (review, dotIndex) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "review-dot";
+        button.setAttribute("aria-label", "Show review from " + review.name);
+        button.setAttribute("aria-current", dotIndex === index ? "true" : "false");
+        button.addEventListener("click", function () {
+          show(dotIndex);
+        });
+        dots.appendChild(button);
+      });
+    }
+
+    function paint(review) {
+      viewport.textContent = "";
+      viewport.appendChild(slideMarkup(review));
+      Array.prototype.forEach.call(dots.children, function (button, dotIndex) {
+        button.setAttribute("aria-current", dotIndex === index ? "true" : "false");
+      });
+    }
+
+    function show(nextIndex) {
+      if (busy) return;
+      var total = visible.length;
+      index = (nextIndex + total) % total;
+      var current = viewport.querySelector(".review-slide");
+      if (!current || reduceMotion.matches) {
+        paint(visible[index]);
+        restart();
+        return;
+      }
+      busy = true;
+      current.classList.add("is-leaving");
+      window.setTimeout(function () {
+        paint(visible[index]);
+        var incoming = viewport.querySelector(".review-slide");
+        incoming.classList.add("is-entering");
+        window.requestAnimationFrame(function () {
+          incoming.classList.remove("is-entering");
+          busy = false;
+        });
+      }, 450);
+      restart();
+    }
+
+    function stop() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = 0;
+      }
+    }
+
+    function restart() {
+      stop();
+      if (reduceMotion.matches || hovering || focused || touching || document.hidden) return;
+      timer = window.setInterval(function () {
+        show(index + 1);
+      }, 6000);
+    }
+
+    prev.addEventListener("click", function () {
+      show(index - 1);
+    });
+    next.addEventListener("click", function () {
+      show(index + 1);
+    });
+    carousel.addEventListener("mouseenter", function () {
+      hovering = true;
+      stop();
+    });
+    carousel.addEventListener("mouseleave", function () {
+      hovering = false;
+      restart();
+    });
+    carousel.addEventListener("focusin", function () {
+      focused = true;
+      stop();
+    });
+    carousel.addEventListener("focusout", function (event) {
+      if (!carousel.contains(event.relatedTarget)) {
+        focused = false;
+        restart();
+      }
+    });
+    carousel.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        show(index - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        show(index + 1);
+      }
+    });
+    viewport.addEventListener("touchstart", function (event) {
+      touching = true;
+      stop();
+      touchX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    viewport.addEventListener("touchend", function (event) {
+      var delta = event.changedTouches[0].clientX - touchX;
+      touching = false;
+      if (Math.abs(delta) > 40) {
+        show(delta < 0 ? index + 1 : index - 1);
+      } else {
+        restart();
+      }
+    });
+    document.addEventListener("visibilitychange", restart);
+    if (reduceMotion.addEventListener) {
+      reduceMotion.addEventListener("change", restart);
+    }
+
+    renderDots();
+    paint(visible[0]);
+    restart();
+  }
+
+  initReviews();
+
   if (resetBtn && form && success) {
     resetBtn.addEventListener("click", function () {
       form.reset();
