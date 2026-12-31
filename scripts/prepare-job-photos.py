@@ -50,7 +50,7 @@ OUTPUTS = {
 
 WIDTHS = {
     "hero": [800, 1200, 1920],
-    "about": [640, 960, 1400],
+    "about": [640, 800, 960, 1400],
 }
 
 
@@ -121,7 +121,7 @@ def main() -> None:
     hero_crop = hero.crop((0, 760, 2000, 1885))
     write_variants("hero", hero_crop, [800, 1200, 1920])
 
-    service_widths = [640, 960, 1400]
+    service_widths = [640, 800, 960, 1400]
     for stem, job in OUTPUTS.items():
         if stem == "hero":
             continue
