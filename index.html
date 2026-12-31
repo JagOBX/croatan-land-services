@@ -1402,6 +1402,7 @@ p {
 }
 
 .reviews {
+  padding: 56px 0 64px;
   background: var(--ink-2);
   color: var(--cream);
 }
@@ -1418,7 +1419,7 @@ p {
 }
 
 .review-carousel {
-  max-width: 820px;
+  max-width: none;
 }
 
 .review-viewport {
@@ -1850,6 +1851,10 @@ p {
 
   .section {
     padding: 60px 0;
+  }
+
+  .reviews {
+    padding: 44px 0 48px;
   }
 
   .review-viewport {
@@ -2366,6 +2371,39 @@ p {
         </div>
       </section>
 
+      <section class="section reviews" aria-labelledby="reviews-heading">
+        <div class="wrap">
+          <div class="sec-head reviews-head">
+            <p class="eyebrow">Customer reviews</p>
+            <h2 id="reviews-heading">What customers are saying</h2>
+            <p class="review-score">5.0 ★ on Google, 5 reviews</p>
+          </div>
+          <div class="review-carousel" id="review-carousel">
+            <div class="review-viewport" id="review-viewport" aria-live="polite" aria-atomic="true">
+              <figure class="review-slide">
+                <p class="review-stars" aria-hidden="true">★★★★★</p>
+                <p class="visually-hidden">5 out of 5 stars</p>
+                <blockquote>
+                  <p>Croatan Land Services performed site clearing and grading. Tyler has a great eye! Call him and let him know what you need and he will fix you up for a reasonable price!</p>
+                </blockquote>
+                <figcaption>
+                  <span class="review-name">David T.</span>
+                  <span class="review-source">Google review</span>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="review-controls">
+              <button class="review-arrow" type="button" id="review-prev" aria-label="Previous review">‹</button>
+              <div class="review-dots" id="review-dots" role="group" aria-label="Choose a review"></div>
+              <button class="review-arrow" type="button" id="review-next" aria-label="Next review">›</button>
+            </div>
+          </div>
+          <p class="review-google">
+            <a class="btn btn-tan" href="https://maps.google.com/maps?q=Croatan+Land+Services,+Kill+Devil+Hills,+NC&amp;ftid=0x476ef5c89f2f2279:0x47e984569c103d53" target="_blank" rel="noopener">Read all reviews on Google</a>
+          </p>
+        </div>
+      </section>
+
       <section class="section stone">
         <div class="wrap">
           <div class="sec-head">
@@ -2475,39 +2513,6 @@ p {
         </div>
       </section>
 
-      <section class="section reviews" aria-labelledby="reviews-heading">
-        <div class="wrap">
-          <div class="sec-head reviews-head">
-            <p class="eyebrow">Customer reviews</p>
-            <h2 id="reviews-heading">What customers are saying</h2>
-            <p class="review-score">5.0 ★ on Google, 5 reviews</p>
-          </div>
-          <div class="review-carousel" id="review-carousel">
-            <div class="review-viewport" id="review-viewport" aria-live="polite" aria-atomic="true">
-              <figure class="review-slide">
-                <p class="review-stars" aria-hidden="true">★★★★★</p>
-                <p class="visually-hidden">5 out of 5 stars</p>
-                <blockquote>
-                  <p>Croatan Land Services performed site clearing and grading. Tyler has a great eye! Call him and let him know what you need and he will fix you up for a reasonable price!</p>
-                </blockquote>
-                <figcaption>
-                  <span class="review-name">David T.</span>
-                  <span class="review-source">Google review</span>
-                </figcaption>
-              </figure>
-            </div>
-            <div class="review-controls">
-              <button class="review-arrow" type="button" id="review-prev" aria-label="Previous review">‹</button>
-              <div class="review-dots" id="review-dots" role="group" aria-label="Choose a review"></div>
-              <button class="review-arrow" type="button" id="review-next" aria-label="Next review">›</button>
-            </div>
-          </div>
-          <p class="review-google">
-            <a class="btn btn-tan" href="https://maps.google.com/maps?q=Croatan+Land+Services,+Kill+Devil+Hills,+NC&amp;ftid=0x476ef5c89f2f2279:0x47e984569c103d53" target="_blank" rel="noopener">Read all reviews on Google</a>
-          </p>
-        </div>
-      </section>
-
       <section class="cta-band">
         <div class="wrap cta-inner">
           <div>
@@ -2583,6 +2588,6 @@ p {
     </style>
   </noscript>
 
-  <script src="/script.js?v=0340135" defer></script>
+  <script src="/script.js?v=141b1d2" defer></script>
 </body>
 </html>
