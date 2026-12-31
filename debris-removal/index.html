@@ -46,6 +46,7 @@
   <link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/images/jobs/sand-driveway-960.webp" imagesrcset="/images/jobs/sand-driveway-640.webp 640w, /images/jobs/sand-driveway-800.webp 800w, /images/jobs/sand-driveway-960.webp 960w, /images/jobs/sand-driveway-1400.webp 1400w" imagesizes="(max-width: 720px) 100vw, 860px" fetchpriority="high">
   <style>
 @font-face {
   font-family: "Barlow";
@@ -918,8 +919,43 @@ p {
   border-top: 3px solid var(--tan);
 }
 
+.home-recent-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.home-recent-gallery figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.home-recent-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.home-recent-gallery figcaption {
+  padding: 12px 16px 14px;
+  color: var(--text);
+  font-size: 16px;
+  border-top: 3px solid var(--tan);
+}
+
 .home-recent-more {
   margin: 24px 0 0;
+}
+
+@media (max-width: 720px) {
+  .home-recent-gallery {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (min-width: 1100px) {
@@ -1453,14 +1489,17 @@ p {
 }
 
 .review-attrib {
-  min-height: 1.5em;
-  margin: 8px 0 0;
+  margin: 14px 0 0;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  text-align: center;
 }
 
 .review-attrib a {
-  color: var(--tan-2);
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .review-carousel {
@@ -2169,10 +2208,21 @@ p {
 }
 
 @media (max-width: 539px) {
+  .trust-strip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
   .trust-strip li {
+    grid-column: span 2;
     padding: 6px 8px;
     font-size: clamp(0.68rem, 2.8vw, 0.8rem);
     line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .trust-strip li:nth-child(n + 4),
+  .trust-strip li:last-child {
+    grid-column: span 3;
   }
 }
 
@@ -2412,7 +2462,9 @@ p {
           <p class="eyebrow">Service</p>
           <h1>Debris Removal</h1>
           <p>We offer debris removal, hauling, disposal and site cleanup. These services can be incorporated into your project estimate.</p>
-          
+          <figure class="page-photo">
+            <img src="/images/jobs/sand-driveway-960.webp" srcset="/images/jobs/sand-driveway-640.webp 640w, /images/jobs/sand-driveway-800.webp 800w, /images/jobs/sand-driveway-960.webp 960w, /images/jobs/sand-driveway-1400.webp 1400w" sizes="(max-width: 720px) 100vw, 860px" alt="Sand-covered driveway under a raised beach house after debris removal" width="1400" height="1050" fetchpriority="high" decoding="async">
+          </figure>
           <h2>Common questions</h2>
           <div class="faq-list">
             <details>
@@ -2506,6 +2558,6 @@ p {
     <a href="/estimate" data-tab="estimate">Estimate</a>
   </div>
 
-  <script src="/script.js?v=2bf3779" defer></script>
+  <script src="/script.js?v=1266407" defer></script>
 </body>
 </html>

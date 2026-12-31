@@ -919,8 +919,43 @@ p {
   border-top: 3px solid var(--tan);
 }
 
+.home-recent-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.home-recent-gallery figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.home-recent-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.home-recent-gallery figcaption {
+  padding: 12px 16px 14px;
+  color: var(--text);
+  font-size: 16px;
+  border-top: 3px solid var(--tan);
+}
+
 .home-recent-more {
   margin: 24px 0 0;
+}
+
+@media (max-width: 720px) {
+  .home-recent-gallery {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (min-width: 1100px) {
@@ -1454,14 +1489,17 @@ p {
 }
 
 .review-attrib {
-  min-height: 1.5em;
-  margin: 8px 0 0;
+  margin: 14px 0 0;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  text-align: center;
 }
 
 .review-attrib a {
-  color: var(--tan-2);
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .review-carousel {
@@ -2170,10 +2208,21 @@ p {
 }
 
 @media (max-width: 539px) {
+  .trust-strip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
   .trust-strip li {
+    grid-column: span 2;
     padding: 6px 8px;
     font-size: clamp(0.68rem, 2.8vw, 0.8rem);
     line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .trust-strip li:nth-child(n + 4),
+  .trust-strip li:last-child {
+    grid-column: span 3;
   }
 }
 
@@ -2641,7 +2690,6 @@ p {
             <p class="eyebrow">Client reviews</p>
             <h2 id="reviews-heading">What Our Clients Say</h2>
             <p class="review-lede">Real reviews from local clients, straight from our Google profile.</p>
-            <p class="review-attrib" id="featurable-brand" hidden>Powered by <a href="https://featurable.com">Featurable</a></p>
           </div>
           <div class="review-carousel" id="review-carousel">
             <div class="review-viewport" id="review-viewport" aria-live="polite" aria-atomic="true">
@@ -2661,6 +2709,7 @@ p {
               <button class="review-arrow" type="button" id="review-next" aria-label="Next review">›</button>
             </div>
           </div>
+          <p class="review-attrib" id="featurable-brand" hidden>Powered by <a href="https://featurable.com" target="_blank" rel="noopener">Featurable</a></p>
           <div class="review-google">
             <a class="btn btn-tan" href="https://maps.google.com/maps?q=Croatan+Land+Services,+Kill+Devil+Hills,+NC&amp;ftid=0x476ef5c89f2f2279:0x47e984569c103d53" target="_blank" rel="noopener">Read all reviews on Google</a>
             <a class="btn btn-gold-outline" href="https://maps.google.com/maps?q=Croatan+Land+Services,+Kill+Devil+Hills,+NC&amp;ftid=0x476ef5c89f2f2279:0x47e984569c103d53" target="_blank" rel="noopener">Leave a review</a>
@@ -2750,7 +2799,7 @@ p {
           <div class="sec-head">
             <p class="eyebrow">Recent work</p>
             <h2>Before and after from recent jobs</h2>
-            <p class="lede home-recent-lede">Oceanfront concrete driveway removal on the Outer Banks, and a wooded lot before and after clearing and grading.</p>
+            <p class="lede home-recent-lede">Oceanfront concrete driveway removal on the Outer Banks, a wooded lot before and after clearing and grading, and recent grading and site preparation photos.</p>
           </div>
           <div class="pair-grid">
             <article class="pair-card">
@@ -2779,6 +2828,16 @@ p {
                 </figure>
               </div>
             </article>
+          </div>
+          <div class="home-recent-gallery">
+            <figure>
+              <img src="/images/jobs/loader-beach-house-640.webp" srcset="/images/jobs/loader-beach-house-640.webp 640w, /images/jobs/loader-beach-house-800.webp 800w, /images/jobs/loader-beach-house-960.webp 960w, /images/jobs/loader-beach-house-1400.webp 1400w" sizes="(max-width: 720px) 100vw, 50vw" alt="Compact track loader parked beside a yellow raised beach house after grading" width="1400" height="1050" loading="lazy" decoding="async">
+              <figcaption>Grading beside a raised beach house</figcaption>
+            </figure>
+            <figure>
+              <img src="/images/jobs/driveway-loader-640.webp" srcset="/images/jobs/driveway-loader-640.webp 640w, /images/jobs/driveway-loader-800.webp 800w, /images/jobs/driveway-loader-960.webp 960w, /images/jobs/driveway-loader-1400.webp 1400w" sizes="(max-width: 720px) 100vw, 50vw" alt="Concrete driveway between beach houses with a compact track loader during site preparation" width="1400" height="1050" loading="lazy" decoding="async">
+              <figcaption>Site preparation on a concrete driveway</figcaption>
+            </figure>
           </div>
           <p class="home-recent-more"><a class="btn btn-ghost-dark" href="/services" data-tab="services">More recent work</a></p>
         </div>
@@ -2883,6 +2942,6 @@ p {
     </style>
   </noscript>
 
-  <script src="/script.js?v=2bf3779" defer></script>
+  <script src="/script.js?v=1266407" defer></script>
 </body>
 </html>

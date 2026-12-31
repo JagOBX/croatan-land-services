@@ -918,8 +918,43 @@ p {
   border-top: 3px solid var(--tan);
 }
 
+.home-recent-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.home-recent-gallery figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.home-recent-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.home-recent-gallery figcaption {
+  padding: 12px 16px 14px;
+  color: var(--text);
+  font-size: 16px;
+  border-top: 3px solid var(--tan);
+}
+
 .home-recent-more {
   margin: 24px 0 0;
+}
+
+@media (max-width: 720px) {
+  .home-recent-gallery {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (min-width: 1100px) {
@@ -1453,14 +1488,17 @@ p {
 }
 
 .review-attrib {
-  min-height: 1.5em;
-  margin: 8px 0 0;
+  margin: 14px 0 0;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  text-align: center;
 }
 
 .review-attrib a {
-  color: var(--tan-2);
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .review-carousel {
@@ -2169,10 +2207,21 @@ p {
 }
 
 @media (max-width: 539px) {
+  .trust-strip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
   .trust-strip li {
+    grid-column: span 2;
     padding: 6px 8px;
     font-size: clamp(0.68rem, 2.8vw, 0.8rem);
     line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .trust-strip li:nth-child(n + 4),
+  .trust-strip li:last-child {
+    grid-column: span 3;
   }
 }
 
@@ -2549,6 +2598,6 @@ p {
     </style>
   </noscript>
 
-  <script src="/script.js?v=2bf3779" defer></script>
+  <script src="/script.js?v=1266407" defer></script>
 </body>
 </html>
