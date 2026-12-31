@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { execSync } = require("child_process");
 
 const root = path.join(__dirname, "..");
 const out = path.join(root, "public");
@@ -272,6 +273,20 @@ function keepOnlyView(html, view) {
   });
 }
 
+function assetVersion() {
+  try {
+    return execSync("git rev-parse --short HEAD", { cwd: root }).toString().trim();
+  } catch {
+    return "dev";
+  }
+}
+
+function withAssetVersion(html, version) {
+  return html
+    .replace(/href="\/styles\.css(?:\?v=[^"]*)?"/, `href="/styles.css?v=${version}"`)
+    .replace(/src="\/script\.js(?:\?v=[^"]*)?"/, `src="/script.js?v=${version}"`);
+}
+
 function pageHtml(source, page) {
   let html = keepOnlyView(source, page.view);
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${page.title.replace(/&/g, "&amp;")}</title>`);
@@ -334,7 +349,7 @@ function pageHtml(source, page) {
     html = html.replace(/\s*<link rel="preload" as="image" href="\/images\/jobs\/hero-800\.webp"[^>]*>/, "");
   }
 
-  return html;
+  return withAssetVersion(html, assetVersion());
 }
 
 fs.rmSync(out, { recursive: true, force: true });
@@ -342,6 +357,12 @@ fs.mkdirSync(out, { recursive: true });
 
 for (const file of files) {
   fs.copyFileSync(path.join(root, file), path.join(out, file));
+}
+
+const version = assetVersion();
+for (const file of ["404.html"]) {
+  const dest = path.join(out, file);
+  fs.writeFileSync(dest, withAssetVersion(fs.readFileSync(dest, "utf8"), version));
 }
 
 for (const file of images) {
