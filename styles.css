@@ -1970,7 +1970,6 @@ p {
   }
 }
 
-.compare,
 .projects {
   background: var(--ink);
 }
@@ -1987,7 +1986,6 @@ p {
   font-size: 1.05rem;
 }
 
-.compare .ba h3,
 .projects .project-card h3 {
   color: var(--cream);
 }
