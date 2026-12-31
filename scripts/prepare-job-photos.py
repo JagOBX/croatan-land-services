@@ -131,10 +131,9 @@ def main() -> None:
             source = source.crop((0, 280, 1280, 1240))
         write_variants(stem, source, WIDTHS.get(stem, service_widths))
 
-    og = cover_crop(cleaned["job-08"], 1200, 630, focus=(0.28, 0.42))
+    # og.jpg is the original logo on white. Do not replace it with a job photo.
     og_path = ROOT / "og.jpg"
-    og.save(og_path, "JPEG", quality=82, optimize=True, progressive=True)
-    print(f"og.jpg  {og_path.stat().st_size} bytes  {og.size[0]}x{og.size[1]}")
+    print(f"og.jpg left unchanged  {og_path.stat().st_size} bytes")
 
     for old in [
         "demolition.webp",

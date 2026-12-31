@@ -5,7 +5,7 @@ const { execSync } = require("child_process");
 const root = path.join(__dirname, "..");
 const out = path.join(root, "public");
 const base = "https://croatanlandservices.com";
-const imageAlt = "Croatan Land Services pickup and a track loader carrying a tree";
+const imageAlt = "Croatan Land Services logo";
 
 const files = [
   "index.html",
@@ -31,6 +31,12 @@ const fonts = [
 ];
 
 const images = [
+  "images/logo.png",
+  "images/logo-header.png",
+  "images/logo-280.png",
+  "images/logo-560.png",
+  "images/logo-square.png",
+  "images/logo-landscape.png",
   "images/logo-dark.webp",
   "images/logo-dark-280.webp",
   "images/logo-dark-560.webp",
@@ -213,7 +219,7 @@ function businessNode() {
     telephone: "+1-252-202-2264",
     email: "croatanlandservices@hotmail.com",
     image: `${base}/images/jobs/hero-1200.webp`,
-    logo: `${base}/images/logo-light.webp`,
+    logo: `${base}/images/logo.png`,
     founder: { "@type": "Person", name: "Tyler Smith" },
     areaServed,
     knowsAbout: ["excavation", "grading", "land clearing", "tree removal", "stump grinding", "demolition", "gravel driveways", "debris removal", "site preparation"],

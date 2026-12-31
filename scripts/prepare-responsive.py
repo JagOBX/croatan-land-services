@@ -44,20 +44,15 @@ for src_name, widths in jobs.items():
         quality = 72
         save_webp(resize_width(original, width), dest, quality)
 
-logo = Image.open(ROOT / "images/logo-dark.webp").convert("RGBA")
-save_webp(resize_width(logo, 280), ROOT / "images/logo-dark-280.webp", 80)
-save_webp(resize_width(logo, 560), ROOT / "images/logo-dark-560.webp", 80)
-
-mark = Image.open(ROOT / "images/logo-mark-dark.png").convert("RGBA")
+logo = Image.open(ROOT / "images/logo.png").convert("RGB")
 
 
 def icon(size: int) -> Image.Image:
-    canvas = Image.new("RGBA", (size, size), (18, 18, 16, 255))
-    fitted = mark.copy()
-    pad = max(2, round(size * 0.12))
-    fitted.thumbnail((size - pad * 2, size - pad * 2), Image.Resampling.LANCZOS)
-    canvas.alpha_composite(fitted, ((size - fitted.width) // 2, (size - fitted.height) // 2))
-    return canvas.convert("RGB")
+    canvas = Image.new("RGB", (size, size), (255, 255, 255))
+    fitted = logo.copy()
+    fitted.thumbnail((size, size), Image.Resampling.LANCZOS)
+    canvas.paste(fitted, ((size - fitted.width) // 2, (size - fitted.height) // 2))
+    return canvas
 
 
 icon(32).save(ROOT / "favicon.png", "PNG", optimize=True)
