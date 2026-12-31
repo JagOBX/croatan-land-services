@@ -1,3 +1,43 @@
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/barlow-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/barlow-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/barlow-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/barlow-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/oswald.woff2") format("woff2");
+}
+
 *,
 *::before,
 *::after {
@@ -91,9 +131,50 @@ h1 {
   white-space: nowrap;
 }
 
+#view-services .sec-head,
+#view-faq .sec-head,
+.about-heading,
+.estimate-heading {
+  max-width: none;
+}
+
+#view-services h1 span,
+#view-estimate h1 span {
+  display: block;
+}
+
+#view-about h1,
+#view-faq h1,
+#view-estimate h1 {
+  text-wrap: wrap;
+}
+
+.about-heading {
+  margin-bottom: 28px;
+}
+
+.estimate-heading {
+  margin-bottom: 28px;
+}
+
+.not-found {
+  min-height: calc(100vh - 280px);
+  display: grid;
+  align-content: center;
+}
+
 @media (max-width: 720px) {
   #view-area h1 {
-    font-size: clamp(1.7rem, 7.4vw, 1.95rem);
+    font-size: clamp(1.9rem, 8.46vw, 2.0625rem);
+    letter-spacing: 0;
+  }
+
+  #view-services h1,
+  #view-about h1,
+  #view-faq h1,
+  #view-estimate h1 {
+    font-size: clamp(1.85rem, 8.2vw, 2.15rem);
+    letter-spacing: 0.01em;
   }
 }
 
@@ -446,6 +527,8 @@ p {
 }
 
 .overview-card {
+  display: flex;
+  flex-direction: column;
   background: var(--white);
   border: 1px solid #cfc4b2;
   border-radius: 12px;
@@ -462,8 +545,11 @@ p {
 }
 
 .text-link {
-  display: inline-block;
-  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  margin-top: auto;
+  padding: 6px 0;
+  min-height: 24px;
   color: #5c4a2c;
   font-family: "Oswald", sans-serif;
   font-size: 0.86rem;
@@ -485,6 +571,9 @@ p {
 }
 
 .related-links a {
+  display: inline-block;
+  padding: 4px 0;
+  min-height: 24px;
   color: #3f3118;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -758,8 +847,22 @@ p {
   margin-top: 22px;
 }
 
+.work-gallery figure {
+  display: flex;
+}
+
 .work-gallery img {
-  height: 210px;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.work-gallery figure:last-child img {
+  aspect-ratio: 4 / 5;
+  object-position: center 38%;
 }
 
 .service-body {
@@ -1271,6 +1374,7 @@ p {
 .footer-logo {
   width: min(280px, 100%);
   height: auto;
+  aspect-ratio: 280 / 176;
   margin-bottom: 16px;
 }
 
@@ -1296,6 +1400,9 @@ p {
 }
 
 .site-footer a {
+  display: inline-block;
+  padding: 4px 0;
+  min-height: 24px;
   color: var(--cream);
 }
 
@@ -1400,13 +1507,13 @@ p {
 
 @media (max-width: 1023px) {
   .work-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 
   .work-gallery figure:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    width: calc((100% - 16px) / 2);
-    justify-self: center;
+    grid-column: auto;
+    width: auto;
+    justify-self: stretch;
   }
 }
 
@@ -1445,12 +1552,12 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .work-gallery {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .overview-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .overview-grid .overview-card:last-child {
+    grid-column: 1 / -1;
   }
 
   .success-details {
@@ -1459,16 +1566,6 @@ p {
 }
 
 @media (max-width: 720px) {
-  .work-gallery {
-    grid-template-columns: 1fr;
-  }
-
-  .work-gallery figure:last-child:nth-child(odd) {
-    grid-column: auto;
-    width: auto;
-    justify-self: stretch;
-  }
-
   .service-card figcaption,
   .pair-card figcaption,
   .about-photo figcaption {

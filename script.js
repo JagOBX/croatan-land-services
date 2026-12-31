@@ -55,11 +55,13 @@
     history.scrollRestoration = "manual";
   }
 
-  function closeMenu() {
+  function closeMenu(returnFocus) {
     if (!toggle || !nav) return;
+    var wasOpen = nav.classList.contains("open");
     nav.classList.remove("open");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open menu");
+    if (returnFocus && wasOpen) toggle.focus();
   }
 
   function scrollPageTop() {
@@ -104,23 +106,19 @@
 
   function showView(name, options) {
     var settings = options || {};
+    if (!document.getElementById("view-" + name)) return;
     views.forEach(function (id) {
       var view = document.getElementById("view-" + id);
-      var tab = document.getElementById("tab-" + id);
       if (!view) return;
       var active = id === name;
       view.hidden = !active;
       view.classList.toggle("is-active", active);
-      if (tab) {
-        tab.setAttribute("aria-selected", active ? "true" : "false");
-        tab.tabIndex = active ? 0 : -1;
-        tab.classList.toggle("active", active);
-      }
     });
 
     document.querySelectorAll("[data-tab]").forEach(function (link) {
       var active = link.getAttribute("data-tab") === name;
-      if (link.closest(".site-footer") || link.classList.contains("brand") || link.closest(".mobile-bar")) {
+      link.classList.toggle("active", active && !!link.closest(".nav"));
+      if (link.closest(".nav") || link.closest(".site-footer") || link.classList.contains("brand") || link.closest(".mobile-bar")) {
         if (active) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
       }
@@ -142,6 +140,10 @@
   function goToView(name, push) {
     var next = views.indexOf(name) === -1 ? "home" : name;
     closeMenu();
+    if (!document.getElementById("view-" + next)) {
+      location.href = paths[next];
+      return;
+    }
     if (push && currentPath() !== paths[next]) {
       history.pushState({ view: next }, "", paths[next]);
     } else if (location.hash) {
@@ -165,23 +167,16 @@
     });
   }
 
-  if (nav) {
-    nav.addEventListener("keydown", function (event) {
-      var tabs = Array.prototype.slice.call(nav.querySelectorAll('[role="tab"]'));
-      var index = tabs.indexOf(document.activeElement);
-      if (index === -1) return;
-      var next = index;
-      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % tabs.length;
-      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + tabs.length) % tabs.length;
-      else if (event.key === "Home") next = 0;
-      else if (event.key === "End") next = tabs.length - 1;
-      else return;
-      event.preventDefault();
-      tabs[next].focus();
-      goToView(tabs[next].getAttribute("data-tab"), true);
-      tabs[next].focus();
-    });
-  }
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape" || !nav || !nav.classList.contains("open")) return;
+    closeMenu(true);
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!nav || !toggle || !nav.classList.contains("open")) return;
+    if (event.target.closest("#site-nav") || event.target.closest(".nav-toggle")) return;
+    closeMenu(true);
+  });
 
   document.addEventListener("click", function (event) {
     var skip = event.target.closest("a.skip");
@@ -294,7 +289,7 @@
   }
 
   function buildMailto(lead) {
-    var subject = "Free estimate request from " + lead.name;
+    var subject = "Estimate request from " + lead.name;
     var body = [
       "Name: " + lead.name,
       "Phone: " + lead.phone,
