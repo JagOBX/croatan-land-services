@@ -251,6 +251,10 @@ p {
 }
 
 .topbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 0;
   color: var(--tan-2);
   font-weight: 700;
 }
@@ -1160,12 +1164,20 @@ p {
 }
 
 .estimate-intro p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 0;
   color: #f3e2bc;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .form-note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 0;
   color: #3f3118;
   text-decoration: underline;
   text-underline-offset: 2px;
