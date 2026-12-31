@@ -22,6 +22,14 @@ const files = [
   "404.html",
 ];
 
+const fonts = [
+  "fonts/barlow-400.woff2",
+  "fonts/barlow-500.woff2",
+  "fonts/barlow-600.woff2",
+  "fonts/barlow-700.woff2",
+  "fonts/oswald.woff2",
+];
+
 const images = [
   "images/logo-dark.webp",
   "images/logo-dark-280.webp",
@@ -336,13 +344,11 @@ function pageHtml(source, page) {
     "$1",
   );
 
-  html = html.replace(/<a href="[^"]+" id="tab-[^"]+" role="tab"[^>]*>/g, (tag) => {
+  html = html.replace(/<a href="[^"]+" data-tab="[^"]+"(?: aria-current="page")?>/g, (tag) => {
     const view = (tag.match(/data-tab="([^"]+)"/) || [])[1];
     const selected = view === page.view;
-    return tag
-      .replace(/ aria-selected="(?:true|false)"/, ` aria-selected="${selected ? "true" : "false"}"`)
-      .replace(/ tabindex="-1"/g, "")
-      .replace(/>$/, selected ? ' tabindex="0">' : ' tabindex="-1">');
+    const clean = tag.replace(/ aria-current="page"/, "");
+    return selected ? clean.replace(/>$/, ' aria-current="page">') : clean;
   });
 
   if (page.view !== "home") {
@@ -365,7 +371,7 @@ for (const file of ["404.html"]) {
   fs.writeFileSync(dest, withAssetVersion(fs.readFileSync(dest, "utf8"), version));
 }
 
-for (const file of images) {
+for (const file of fonts.concat(images)) {
   const dest = path.join(out, file);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.copyFileSync(path.join(root, file), dest);

@@ -103,7 +103,7 @@ def write_variants(stem: str, im: Image.Image, widths: list[int]) -> None:
     master = resize_width(im, max(widths))
     save_webp(master, JOBS / f"{stem}.webp", 76)
     for width in widths:
-        quality = 72 if width <= 800 else 76
+        quality = 72
         save_webp(resize_width(im, width), JOBS / f"{stem}-{width}.webp", quality)
 
 

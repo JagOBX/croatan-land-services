@@ -19,6 +19,11 @@ const required = [
   "404.html",
   "cursor-app.json",
   "images/logo-dark.webp",
+  "fonts/barlow-400.woff2",
+  "fonts/barlow-500.woff2",
+  "fonts/barlow-600.woff2",
+  "fonts/barlow-700.woff2",
+  "fonts/oswald.woff2",
   "images/logo-dark-280.webp",
   "images/logo-light.webp",
   "images/logo-mark-dark.webp",
@@ -103,6 +108,22 @@ if (hits.length) {
 
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const notFound = fs.readFileSync(path.join(root, "404.html"), "utf8");
+if (html.includes("fonts.googleapis.com") || notFound.includes("fonts.googleapis.com")) {
+  console.error("Pages should use the self-hosted fonts.");
+  process.exit(1);
+}
+if (!html.includes('rel="preload" href="/fonts/oswald.woff2"') || !notFound.includes('rel="preload" href="/fonts/oswald.woff2"')) {
+  console.error("Pages must preload the heading font.");
+  process.exit(1);
+}
+if (html.includes('role="tab"') || html.includes('role="tablist"') || html.includes('role="tabpanel"')) {
+  console.error("Header navigation should use plain links, not tabs.");
+  process.exit(1);
+}
+if (!notFound.includes('class="site-header"') || !notFound.includes('class="site-footer"') || !notFound.includes('class="mobile-bar"')) {
+  console.error("404.html must include the site header, footer, and mobile call bar.");
+  process.exit(1);
+}
 for (const [label, source] of [["index.html", html], ["404.html", notFound]]) {
   if (!source.includes("GTM-P92P2ZL4") || !source.includes("gtm.start") || !source.includes("googletagmanager.com/ns.html?id=GTM-P92P2ZL4")) {
     console.error(label + " is missing the Google Tag Manager snippet.");

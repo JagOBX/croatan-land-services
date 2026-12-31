@@ -41,7 +41,7 @@ for src_name, widths in jobs.items():
     stem = src.with_suffix("")
     for width in widths:
         dest = Path(f"{stem}-{width}.webp")
-        quality = 72 if width <= 800 else 76
+        quality = 72
         save_webp(resize_width(original, width), dest, quality)
 
 logo = Image.open(ROOT / "images/logo-dark.webp").convert("RGBA")
