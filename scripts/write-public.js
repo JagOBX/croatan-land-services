@@ -330,18 +330,90 @@ function assetVersion() {
   }
 }
 
+function minifyCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*([{}:;,>])\s*/g, "$1")
+    .replace(/;}/g, "}")
+    .trim();
+}
+
+function minifyHtml(html) {
+  return html
+    .replace(/<!--(?!\[if)[\s\S]*?-->/g, "")
+    .replace(/\n{2,}/g, "\n")
+    .trim() + "\n";
+}
+
+function avifPath(url) {
+  return url.replace(/\.webp(?=$|\?)/, ".avif");
+}
+
+function avifExists(url) {
+  const clean = url.split("?")[0].replace(/^\//, "");
+  return fs.existsSync(path.join(root, clean));
+}
+
+function rewriteSrcset(srcset, version) {
+  return srcset.split(",").map((part) => {
+    const bits = part.trim().split(/\s+/);
+    if (!bits[0]) return part.trim();
+    bits[0] = withVersion(bits[0], version);
+    return bits.join(" ");
+  }).join(", ");
+}
+
+function withVersion(url, version) {
+  if (!url.startsWith("/images/") && !url.startsWith("/fonts/") && !url.startsWith("/script.js") && !url.startsWith("/styles.css")) {
+    return url;
+  }
+  if (/[?&]v=/.test(url)) return url.replace(/([?&]v=)[^&"]*/, `$1${version}`);
+  return url + (url.includes("?") ? "&" : "?") + "v=" + version;
+}
+
+function withAvif(html) {
+  html = html.replace(/<link rel="preload" as="image"([^>]*)>/g, (tag, attrs) => {
+    const href = (attrs.match(/href="([^"]+)"/) || [])[1];
+    if (!href || !href.endsWith(".webp")) return tag;
+    const avif = avifPath(href);
+    if (!avifExists(avif)) return tag;
+    let next = tag.replace(href, avif).replace(/\.webp/g, ".avif");
+    if (!next.includes("type=")) next = next.replace("<link ", '<link type="image/avif" ');
+    return next;
+  });
+
+  return html.replace(/<img\b[^>]*>/g, (tag) => {
+    const src = (tag.match(/\ssrc="([^"]+)"/) || [])[1];
+    if (!src || !src.endsWith(".webp") || !avifExists(avifPath(src))) return tag;
+    const srcset = (tag.match(/\ssrcset="([^"]+)"/) || [])[1];
+    const sizes = (tag.match(/\ssizes="([^"]+)"/) || [])[1];
+    const avifSet = srcset ? srcset.replace(/\.webp/g, ".avif") : avifPath(src);
+    const source = `<source type="image/avif" srcset="${avifSet}"${sizes ? ` sizes="${sizes}"` : ""}>`;
+    return `<picture>${source}${tag}</picture>`;
+  });
+}
+
+function withCacheBust(html, version) {
+  return html
+    .replace(/\s(href|src)="(\/(?:images|fonts)\/[^"]+)"/g, (all, attr, url) => ` ${attr}="${withVersion(url, version)}"`)
+    .replace(/\s(srcset|imagesrcset)="([^"]+)"/g, (all, attr, value) => ` ${attr}="${rewriteSrcset(value, version)}"`)
+    .replace(/url\("(\/(?:fonts|images)\/[^"]+)"\)/g, (all, url) => `url("${withVersion(url, version)}")`);
+}
+
 function withInlineCss(html) {
-  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  const css = minifyCss(fs.readFileSync(path.join(root, "styles.css"), "utf8"));
   if (!html.includes("<!-- inline-css -->")) {
     throw new Error("Missing inline CSS marker");
   }
-  return html.replace("<!-- inline-css -->", `<style>\n${css}\n</style>`);
+  return html.replace("<!-- inline-css -->", `<style>${css}</style>`);
 }
 
 function withAssetVersion(html, version) {
-  return withInlineCss(html)
+  const next = withCacheBust(withAvif(withInlineCss(html)), version)
     .replace(/href="\/styles\.css(?:\?v=[^"]*)?"/g, `href="/styles.css?v=${version}"`)
     .replace(/src="\/script\.js(?:\?v=[^"]*)?"/, `src="/script.js?v=${version}"`);
+  return minifyHtml(next);
 }
 
 function pageHtml(source, page) {
@@ -414,6 +486,15 @@ for (const file of files) {
   fs.copyFileSync(path.join(root, file), path.join(out, file));
 }
 
+function minifyPublicAssets() {
+  const terser = require("terser");
+  const source = fs.readFileSync(path.join(root, "script.js"), "utf8");
+  const result = terser.minify_sync(source, { compress: true, mangle: true });
+  if (!result.code) throw new Error("script.js minify failed");
+  fs.writeFileSync(path.join(out, "script.js"), result.code);
+  fs.writeFileSync(path.join(out, "styles.css"), minifyCss(fs.readFileSync(path.join(root, "styles.css"), "utf8")));
+}
+
 const version = assetVersion();
 for (const file of ["404.html"]) {
   const dest = path.join(out, file);
@@ -424,11 +505,15 @@ for (const file of fonts.concat(images)) {
   const dest = path.join(out, file);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.copyFileSync(path.join(root, file), dest);
+  const avif = file.replace(/\.webp$/, ".avif");
+  if (avif !== file && fs.existsSync(path.join(root, avif))) {
+    fs.copyFileSync(path.join(root, avif), path.join(out, avif));
+  }
 }
 
 const areaDir = path.join(root, "images", "areas");
 for (const file of fs.readdirSync(areaDir)) {
-  if (!file.endsWith(".webp")) continue;
+  if (!file.endsWith(".webp") && !file.endsWith(".avif")) continue;
   const dest = path.join(out, "images", "areas", file);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.copyFileSync(path.join(areaDir, file), dest);
@@ -452,6 +537,8 @@ if (!fs.existsSync(path.join(out, "index.html"))) {
   console.error("Build did not write public/index.html");
   process.exit(1);
 }
+
+minifyPublicAssets();
 
 const ratingPatterns = [
   /5-star/i,

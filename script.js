@@ -701,18 +701,14 @@
       probe.style.visibility = "hidden";
       probe.style.pointerEvents = "none";
       document.body.appendChild(probe);
-      var maxHeight = 0;
-      visible.forEach(function (review) {
-        var slide = slideMarkup(review);
-        probe.appendChild(slide);
-        maxHeight = Math.max(maxHeight, Math.ceil(slide.getBoundingClientRect().height));
-        probe.removeChild(slide);
-      });
+      var slide = slideMarkup(visible[index] || visible[0]);
+      probe.appendChild(slide);
+      var slideHeight = Math.ceil(slide.getBoundingClientRect().height);
       document.body.removeChild(probe);
-      if (!maxHeight) return;
+      if (!slideHeight) return;
       var styles = window.getComputedStyle(viewport);
       var extra = (parseFloat(styles.borderTopWidth) || 0) + (parseFloat(styles.borderBottomWidth) || 0);
-      viewport.style.minHeight = (maxHeight + extra) + "px";
+      viewport.style.minHeight = (slideHeight + extra) + "px";
     }
 
     function paint(review) {
@@ -876,13 +872,48 @@
   initSliders();
 
   if (document.querySelector("#review-carousel")) {
-    loadReviews().then(function (payload) {
-      if (!payload) return;
-      setFeaturableBrand(true);
-      if (reviewController) reviewController.replaceReviews(payload.reviews);
-    }).catch(function () {
-      setFeaturableBrand(true);
-    });
+    setFeaturableBrand(true);
+    loadFallbackReviews().then(function (payload) {
+      if (!payload || !reviewController) return;
+      reviewController.replaceReviews(payload.reviews);
+    }).catch(function () {});
+
+    var liveReviewsStarted = false;
+    function loadLiveReviews() {
+      if (liveReviewsStarted) return;
+      liveReviewsStarted = true;
+      var widgetId = String(FEATURABLE_WIDGET_ID || "").trim();
+      if (!widgetId) return;
+      fetchJson(FEATURABLE_ENDPOINT + encodeURIComponent(widgetId), REVIEW_TIMEOUT_MS)
+        .then(function (data) {
+          var payload = featurablePayload(data);
+          if (!payload || !reviewController) return;
+          setFeaturableBrand(payload.branding !== false);
+          reviewController.replaceReviews(payload.reviews);
+        })
+        .catch(function () {});
+    }
+
+    function scheduleLiveReviews() {
+      var carousel = document.getElementById("review-carousel");
+      var start = function () { loadLiveReviews(); };
+      if (carousel && "IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+          observer.disconnect();
+          start();
+        }, { rootMargin: "480px 0px" });
+        observer.observe(carousel);
+      }
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(start, { timeout: 2500 });
+      } else {
+        window.setTimeout(start, 1200);
+      }
+    }
+
+    if (document.readyState === "complete") scheduleLiveReviews();
+    else window.addEventListener("load", scheduleLiveReviews);
   }
 
   if (resetBtn && form && success) {

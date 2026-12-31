@@ -308,9 +308,24 @@ if (ratingHits.length) {
   console.error("Remove star-rating and review-count wording from site copy:\n" + ratingHits.join("\n"));
   process.exit(1);
 }
-if (!html.includes("Highly rated on Google")) {
-  console.error("Trust strip copy must use durable wording such as Highly rated on Google.");
+if (html.includes("Highly rated on Google")) {
+  console.error("Remove the Highly rated on Google trust pill.");
   process.exit(1);
+}
+const homeView = html.match(/id="view-home"[\s\S]*?<!-- \/view:home -->/);
+if (!homeView || (homeView[0].match(/class="trust-strip"/g) || []).length !== 1) {
+  console.error("Homepage must keep a single trust strip.");
+  process.exit(1);
+}
+if (/Request an Estimate<\/a>\s*<\/div>\s*<ul class="trust-strip"/.test(homeView[0])) {
+  console.error("Homepage trust strip must not sit under the Request an Estimate button.");
+  process.exit(1);
+}
+for (const label of ["Veteran-owned", "Fully insured", "25% deposit / 75% on completion", "Cash, checks and cards accepted"]) {
+  if (!html.includes(label)) {
+    console.error("Trust strip is missing: " + label);
+    process.exit(1);
+  }
 }
 
 console.log("Croatan Land Services site check passed.");

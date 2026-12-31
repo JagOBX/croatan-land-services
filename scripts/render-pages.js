@@ -299,7 +299,6 @@ function trustStrip() {
   return `<ul class="trust-strip" aria-label="Company details">
             <li>Veteran-owned</li>
             <li>Fully insured</li>
-            <li>Highly rated on Google</li>
             <li>25% deposit / 75% on completion</li>
             <li>Cash, checks and cards accepted</li>
           </ul>`;
@@ -308,8 +307,7 @@ function trustStrip() {
 function ctaBlock() {
   return `<div class="home-actions">
             <a class="btn btn-tan btn-lg" href="/estimate">Request an Estimate</a>
-            <a class="btn btn-ink btn-lg" href="tel:+12522022264">Call (252) 202-2264</a>
-            <a class="btn btn-ink btn-lg" href="sms:+12522022264">Text Tyler</a>
+            <a class="btn btn-ink btn-lg" href="tel:+12522022264" aria-label="Call or text (252) 202-2264">Call or Text</a>
           </div>
           ${trustStrip()}`;
 }
@@ -335,7 +333,7 @@ function townLinks() {
 function photoHtml(photo, sizes) {
   if (!photo) return "";
   return `<figure class="page-photo">
-            <img src="${photo.src}" srcset="${photo.srcset}" sizes="${sizes}" alt="${escapeHtml(photo.alt)}" width="${photo.width}" height="${photo.height}" fetchpriority="high" decoding="async">
+            <img src="${photo.src}" srcset="${photo.srcset}" sizes="${sizes}" alt="${escapeHtml(photo.alt)}" width="${photo.width}" height="${photo.height}" fetchpriority="high" decoding="sync">
           </figure>`;
 }
 
@@ -553,7 +551,7 @@ function townMain(town, photo) {
           <p class="lede">${escapeHtml(town.intro)}</p>
           ${projectHtml}
           <figure class="page-photo">
-            <img src="${photo.src}" srcset="${photo.srcset}" sizes="(max-width: 720px) 100vw, 860px" alt="${escapeHtml(photo.alt)}" width="${photo.width}" height="${photo.height}" fetchpriority="high" decoding="async">
+            <img src="${photo.src}" srcset="${photo.srcset}" sizes="(max-width: 720px) 100vw, 860px" alt="${escapeHtml(photo.alt)}" width="${photo.width}" height="${photo.height}" fetchpriority="high" decoding="sync">
             <figcaption>${escapeHtml(town.caption)}</figcaption>
           </figure>
           ${creditHtml}
