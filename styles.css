@@ -792,6 +792,12 @@ p {
   max-width: none;
 }
 
+.home-recent,
+.recent-work {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 .home-recent .pair-grid {
   align-items: stretch;
   gap: 22px;
