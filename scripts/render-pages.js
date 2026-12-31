@@ -3,8 +3,6 @@ const path = require("path");
 
 const base = "https://croatanlandservices.com";
 const googleReviews = "https://maps.google.com/maps?q=Croatan+Land+Services,+Kill+Devil+Hills,+NC&ftid=0x476ef5c89f2f2279:0x47e984569c103d53";
-const smsPhotos = "sms:+12522022264?&body=Photos%20for%20my%20estimate%20request";
-
 const faqs = {
   insured: ["Are you insured?", "Yes. Croatan Land Services LLC is a veteran-owned and insured company committed to safe, professional and dependable service."],
   estimates: ["Do you provide estimates?", "Yes. We provide customized estimates based on the specific needs of each project. A consultation fee may apply depending on the location and complexity of the project."],
@@ -697,5 +695,4 @@ module.exports = {
   sitemapXml,
   llmsText,
   trustStrip,
-  smsPhotos,
 };
