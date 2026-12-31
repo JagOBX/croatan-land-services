@@ -393,6 +393,7 @@ p {
 
 .hero h1 span {
   display: block;
+  white-space: nowrap;
 }
 
 .hero h1 em {
