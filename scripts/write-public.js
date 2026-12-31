@@ -300,8 +300,16 @@ function assetVersion() {
   }
 }
 
+function withInlineCss(html) {
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  if (!html.includes("<!-- inline-css -->")) {
+    throw new Error("Missing inline CSS marker");
+  }
+  return html.replace("<!-- inline-css -->", `<style>\n${css}\n</style>`);
+}
+
 function withAssetVersion(html, version) {
-  return html
+  return withInlineCss(html)
     .replace(/href="\/styles\.css(?:\?v=[^"]*)?"/g, `href="/styles.css?v=${version}"`)
     .replace(/src="\/script\.js(?:\?v=[^"]*)?"/, `src="/script.js?v=${version}"`);
 }
