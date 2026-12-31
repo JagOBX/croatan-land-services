@@ -302,7 +302,7 @@ function assetVersion() {
 
 function withAssetVersion(html, version) {
   return html
-    .replace(/href="\/styles\.css(?:\?v=[^"]*)?"/, `href="/styles.css?v=${version}"`)
+    .replace(/href="\/styles\.css(?:\?v=[^"]*)?"/g, `href="/styles.css?v=${version}"`)
     .replace(/src="\/script\.js(?:\?v=[^"]*)?"/, `src="/script.js?v=${version}"`);
 }
 
