@@ -118,6 +118,11 @@ const server = http.createServer(async (req, res) => {
         return;
       }
     }
+    const directoryIndex = path.join(filePath, "index.html");
+    if (fs.existsSync(directoryIndex)) {
+      serveFile(res, directoryIndex);
+      return;
+    }
     const notFound = path.join(publicDir, "404.html");
     if (fs.existsSync(notFound)) {
       serveFile(res, notFound, 404);

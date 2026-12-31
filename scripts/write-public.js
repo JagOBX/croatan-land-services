@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { execSync } = require("child_process");
+const { writePages, renderProjects, sitemapXml, llmsText } = require("./render-pages");
 
 const root = path.join(__dirname, "..");
 const out = path.join(root, "public");
@@ -20,6 +21,9 @@ const files = [
   "sitemap.xml",
   "llms.txt",
   "404.html",
+  "reviews.json",
+  "projects.json",
+  "CREDITS.md",
 ];
 
 const fonts = [
@@ -277,7 +281,7 @@ function schemaFor(page, html) {
         description: service.description,
         provider: { "@id": `${base}/#business` },
         areaServed,
-        url: `${base}/services#${service.id}`,
+        url: `${base}/${service.id}`,
       });
     }
   }
@@ -403,13 +407,30 @@ for (const file of fonts.concat(images)) {
   fs.copyFileSync(path.join(root, file), dest);
 }
 
+const areaDir = path.join(root, "images", "areas");
+for (const file of fs.readdirSync(areaDir)) {
+  if (!file.endsWith(".webp")) continue;
+  const dest = path.join(out, "images", "areas", file);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.copyFileSync(path.join(areaDir, file), dest);
+}
+
 const source = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const page of pages) {
-  const html = pageHtml(source, page);
+  let html = pageHtml(source, page);
+  if (page.view === "home") {
+    html = html.replace(/<!-- recent-projects -->[\s\S]*?<!-- \/recent-projects -->/, renderProjects(root));
+  }
   const destDir = page.dir ? path.join(out, page.dir) : out;
   fs.mkdirSync(destDir, { recursive: true });
   fs.writeFileSync(path.join(destDir, "index.html"), html);
 }
+
+writePages(root, out, source, version, withAssetVersion);
+fs.writeFileSync(path.join(out, "sitemap.xml"), sitemapXml());
+fs.writeFileSync(path.join(out, "llms.txt"), llmsText());
+fs.writeFileSync(path.join(root, "sitemap.xml"), sitemapXml());
+fs.writeFileSync(path.join(root, "llms.txt"), llmsText());
 
 if (!fs.existsSync(path.join(out, "index.html"))) {
   console.error("Build did not write public/index.html");

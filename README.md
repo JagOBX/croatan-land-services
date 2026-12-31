@@ -45,6 +45,60 @@ A plain Email us link to `croatanlandservices@hotmail.com` stays on the estimate
 
 The Grok Build version can still run `/api/estimate`. The static files in `public/` do not use that route.
 
+## Reviews
+
+The homepage carousel reads Google reviews in this order:
+
+1. If a Featurable widget ID is set, the page requests that widget.
+2. If the ID is empty, the request fails, or the request takes longer than about 3 seconds, the carousel uses `/reviews.json`.
+
+Only reviews with a rating of 4 or higher and non-empty text are shown. Review text is shown as written. Names are shown as a first name and last initial. The "5.0 on Google, N reviews" line updates from the live summary when that data loads.
+
+### Paste the Featurable widget ID
+
+Tyler will create a Featurable widget for the Google Business Profile and send the widget ID.
+
+Paste that ID in `script.js`, on the line that starts with `var FEATURABLE_WIDGET_ID`. It is the only place the ID is stored.
+
+```js
+var FEATURABLE_WIDGET_ID = "";
+```
+
+Leave the quotes in place and put the ID between them, for example `var FEATURABLE_WIDGET_ID = "paste-the-id-here";`. Then rebuild and publish the site. Until an ID is pasted, the carousel keeps using `reviews.json`.
+
+The site requests `GET https://api.featurable.com/v1/widgets/{widgetId}`. That is the public widget JSON endpoint. The docs URL `https://featurable.com/api/v1/widgets/{widgetId}` redirects there. No Featurable API key is used in the browser.
+
+The free plan does not require the branded Featurable embed. It does require the "Powered by Featurable" credit, because removing that credit is a paid feature. When the carousel is showing Featurable reviews, the page shows "Powered by Featurable" under the Google rating line. The free plan allows 1 widget, 15 reviews, and 1 Google Business Profile.
+
+### reviews.json
+
+`reviews.json` is the fallback review file. Keep this shape:
+
+```json
+{
+  "summary": { "rating": 5.0, "count": 5 },
+  "reviews": [
+    {
+      "id": "david-t",
+      "name": "David T.",
+      "rating": 5,
+      "text": "Exact review text.",
+      "source": "Google",
+      "date_added": "2026-12-31"
+    }
+  ]
+}
+```
+
+- `summary.rating` is the Google rating.
+- `summary.count` is the Google review count, including reviews that are not listed in the carousel.
+- `id` is a stable slug.
+- `name` is the reviewer first name and last initial.
+- `rating` is the star rating.
+- `text` is the review, copied exactly.
+- `source` is `Google`.
+- `date_added` is the date the review was added to this file.
+
 ## Job photos
 
 Real job photos live in `images/jobs/` as WebP files. `scripts/prepare-job-photos.py` blurs readable house numbers, strips metadata, and writes the responsive sizes. Keep house numbers unreadable if a photo is replaced.

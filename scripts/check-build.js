@@ -47,6 +47,11 @@ const required = [
   "lib/estimate.js",
   "lib/db.js",
   "migrations/001_create_estimate_leads.sql",
+  "reviews.json",
+  "projects.json",
+  "CREDITS.md",
+  "images/areas/moyock-640.webp",
+  "images/areas/martins-point-640.webp",
 ];
 
 const missing = required.filter((file) => !fs.existsSync(path.join(root, file)));
@@ -197,8 +202,30 @@ if (foundClaims.length) {
 }
 
 const script = fs.readFileSync(path.join(root, "script.js"), "utf8");
-if (!script.includes("phone_click") || !script.includes("estimate_form_submit") || !script.includes("email_click")) {
+if (!script.includes("phone_click") || !script.includes("estimate_form_submit") || !script.includes("email_click") || !script.includes("sms_click")) {
   console.error("Tracking events are missing from script.js.");
+  process.exit(1);
+}
+if (!script.includes("FEATURABLE_WIDGET_ID") || !script.includes("/reviews.json")) {
+  console.error("Review loading is not wired to the Featurable widget ID and reviews.json.");
+  process.exit(1);
+}
+if (fs.existsSync(path.join(root, ".github", "workflows"))) {
+  console.error("Remove the Google review workflow. Reviews load from Featurable or reviews.json.");
+  process.exit(1);
+}
+const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
+if (!readme.includes("var FEATURABLE_WIDGET_ID") || !readme.includes("script.js")) {
+  console.error("README.md must say where to paste the Featurable widget ID.");
+  process.exit(1);
+}
+if (/places api|github actions/i.test(readme)) {
+  console.error("README.md should not document a Places API or GitHub Actions review job.");
+  process.exit(1);
+}
+const reviews = JSON.parse(fs.readFileSync(path.join(root, "reviews.json"), "utf8"));
+if (!reviews.summary || !Array.isArray(reviews.reviews) || reviews.reviews.some((review) => !review.id || !review.name || !review.text || review.source !== "Google")) {
+  console.error("reviews.json is missing the required review fields.");
   process.exit(1);
 }
 if (!script.includes("https://api.web3forms.com/submit")) {
