@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "rating": 5.0,
+    "count": 5
+  },
+  "reviews": [
+    {
+      "id": "david-t",
+      "name": "David T.",
+      "rating": 5,
+      "text": "Croatan Land Services performed site clearing and grading. Tyler has a great eye! Call him and let him know what you need and he will fix you up for a reasonable price!",
+      "source": "Google",
+      "date_added": "2026-12-31"
+    },
+    {
+      "id": "jerrileigh-s",
+      "name": "Jerrileigh S.",
+      "rating": 5,
+      "text": "Croatan Land Services were very professional, efficient, courteous and helpful. I highly recommend them for any property issues and improvements!",
+      "source": "Google",
+      "date_added": "2026-12-31"
+    },
+    {
+      "id": "amanda-r",
+      "name": "Amanda R.",
+      "rating": 5,
+      "text": "Tyler did a great job getting rid of the giant dead tree in our backyard! He was affordable, friendly, and thorough. He even took the time to rehome some baby squirrels we found in the trunk. We highly recommend Croatan Land Services and will definitely use him again if needed in the future!",
+      "source": "Google",
+      "date_added": "2026-12-31"
+    },
+    {
+      "id": "alison-d",
+      "name": "Alison D.",
+      "rating": 5,
+      "text": "Our experience with Croatan Land Services was outstanding.  Tyler was professional, thorough, and communicated our choices clearly. We will definitely use them again.",
+      "source": "Google",
+      "date_added": "2026-12-31"
+    }
+  ]
+}

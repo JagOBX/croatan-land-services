@@ -391,7 +391,15 @@ p {
   font-weight: 700;
 }
 
-.header-call {
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.header-call,
+.header-text {
   flex: 0 0 auto;
 }
 
@@ -624,6 +632,17 @@ p {
   padding: 4px 0;
   min-height: 24px;
   color: #3f3118;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.stone a:not(.btn) {
+  color: #3f3118;
+}
+
+.stone .link-list a,
+.stone .photo-credit a,
+.area-towns a {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -1417,6 +1436,17 @@ p {
   font-weight: 600;
 }
 
+.review-attrib {
+  min-height: 1.5em;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.review-attrib a {
+  color: var(--tan-2);
+}
+
 .review-carousel {
   max-width: none;
 }
@@ -1594,7 +1624,7 @@ p {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 0.7fr 1fr;
+  grid-template-columns: 1.4fr 0.7fr 1fr 1.1fr;
   gap: 36px;
 }
 
@@ -1693,7 +1723,7 @@ p {
     display: block;
   }
 
-  .header-call {
+  .header-actions {
     margin-left: auto;
   }
 
@@ -1840,7 +1870,7 @@ p {
     height: 56px;
   }
 
-  .header-call {
+  .header-actions {
     display: none;
   }
 
@@ -1935,7 +1965,7 @@ p {
 
   .mobile-bar {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1fr 1.2fr 1fr;
     position: fixed;
     left: 0;
     right: 0;
@@ -1955,11 +1985,17 @@ p {
     letter-spacing: 0.06em;
     text-transform: uppercase;
     text-decoration: none;
+    background: var(--tan);
   }
 
   .mobile-bar a + a {
     background: var(--ink);
     color: var(--tan-2);
+  }
+
+  .mobile-bar a + a + a {
+    background: var(--tan);
+    color: var(--ink);
   }
 
   body {
@@ -1979,6 +2015,236 @@ p {
   }
 
   .overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.compare,
+.projects {
+  background: var(--ink);
+}
+
+.ba-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.ba h3 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.compare .ba h3,
+.projects .project-card h3 {
+  color: var(--cream);
+}
+
+.ba-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #2a261f;
+  touch-action: none;
+}
+
+.ba-frame img,
+.ba-clip img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ba-clip {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  overflow: hidden;
+  border-right: 2px solid var(--tan);
+}
+
+.ba-tag {
+  position: absolute;
+  top: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(18, 18, 16, 0.78);
+  color: var(--cream);
+  font-family: "Oswald", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.ba-tag-before {
+  left: 12px;
+}
+
+.ba-tag-after {
+  right: 12px;
+}
+
+.ba-range {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--tan);
+  pointer-events: none;
+}
+
+.ba-handle::before,
+.ba-handle::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+}
+
+.ba-handle::before {
+  left: 8px;
+  border-right: 8px solid var(--ink);
+}
+
+.ba-handle::after {
+  right: 8px;
+  border-left: 8px solid var(--ink);
+}
+
+.ba-frame:focus-within {
+  outline: 3px solid #f7f3ea;
+  outline-offset: 3px;
+}
+
+.stone .ba-frame:focus-within {
+  outline-color: #3f3118;
+}
+
+.project-list {
+  display: grid;
+  gap: 16px;
+}
+
+.project-card {
+  padding: 22px 22px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--ink-3);
+}
+
+.project-card p {
+  color: var(--muted);
+}
+
+.project-date {
+  margin-top: 0;
+  color: var(--tan-2) !important;
+  font-weight: 600;
+}
+
+.trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+
+.trust-strip li {
+  padding: 6px 12px;
+  border: 1px solid #cfc4b2;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.cta-band .trust-strip {
+  width: 100%;
+}
+
+.cta-band .trust-strip li {
+  border-color: #3a342c;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink);
+}
+
+.photo-text {
+  font-weight: 600;
+}
+
+.area-towns {
+  margin-top: 28px;
+}
+
+.link-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.narrow-page {
+  max-width: 860px;
+}
+
+.page-photo {
+  margin: 22px 0;
+}
+
+.page-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #d9d0c0;
+}
+
+.page-photo figcaption,
+.photo-credit {
+  margin: 8px 0 0;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.photo-credit a {
+  color: var(--text);
+}
+
+@media (max-width: 980px) {
+  .ba-grid,
+  .link-list {
     grid-template-columns: 1fr;
   }
 }
@@ -2096,7 +2362,7 @@ p {
           "name": "Portions of southeastern Virginia"
         }
       ],
-      "url": "https://croatanlandservices.com/services#excavation"
+      "url": "https://croatanlandservices.com/excavation"
     },
     {
       "@type": "Service",
@@ -2124,7 +2390,7 @@ p {
           "name": "Portions of southeastern Virginia"
         }
       ],
-      "url": "https://croatanlandservices.com/services#grading"
+      "url": "https://croatanlandservices.com/grading"
     },
     {
       "@type": "Service",
@@ -2152,7 +2418,7 @@ p {
           "name": "Portions of southeastern Virginia"
         }
       ],
-      "url": "https://croatanlandservices.com/services#land-clearing"
+      "url": "https://croatanlandservices.com/land-clearing"
     },
     {
       "@type": "Service",
@@ -2180,7 +2446,7 @@ p {
           "name": "Portions of southeastern Virginia"
         }
       ],
-      "url": "https://croatanlandservices.com/services#tree-removal"
+      "url": "https://croatanlandservices.com/tree-removal"
     },
     {
       "@type": "Service",
@@ -2208,7 +2474,7 @@ p {
           "name": "Portions of southeastern Virginia"
         }
       ],
-      "url": "https://croatanlandservices.com/services#stump-grinding"
+      "url": "https://croatanlandservices.com/stump-grinding"
     },
     {
       "@type": "Service",
@@ -2236,7 +2502,7 @@ p {
           "name": "Portions of southeastern Virginia"
         }
       ],
-      "url": "https://croatanlandservices.com/services#demolition"
+      "url": "https://croatanlandservices.com/demolition"
     },
     {
       "@type": "Service",
@@ -2264,7 +2530,7 @@ p {
           "name": "Portions of southeastern Virginia"
         }
       ],
-      "url": "https://croatanlandservices.com/services#gravel-driveways"
+      "url": "https://croatanlandservices.com/gravel-driveways"
     },
     {
       "@type": "Service",
@@ -2292,7 +2558,7 @@ p {
           "name": "Portions of southeastern Virginia"
         }
       ],
-      "url": "https://croatanlandservices.com/services#debris-removal"
+      "url": "https://croatanlandservices.com/debris-removal"
     },
     {
       "@type": "Service",
@@ -2320,7 +2586,7 @@ p {
           "name": "Portions of southeastern Virginia"
         }
       ],
-      "url": "https://croatanlandservices.com/services#site-preparation"
+      "url": "https://croatanlandservices.com/site-preparation"
     }
   ]
 }
@@ -2355,7 +2621,10 @@ p {
         <a href="/faq" data-tab="faq">FAQ</a>
         <a href="/estimate" data-tab="estimate">Estimate</a>
       </nav>
-      <a class="btn btn-tan header-call" href="tel:+12522022264">Call (252) 202-2264</a>
+      <div class="header-actions">
+        <a class="btn btn-tan header-call" href="tel:+12522022264">Call (252) 202-2264</a>
+        <a class="btn btn-ghost header-text" href="sms:+12522022264">Text Tyler</a>
+      </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -2380,6 +2649,7 @@ p {
                 <p class="num">01</p>
                 <h2>Excavation</h2>
                 <p>Croatan Land Services specializes in excavation. Public utility locating through 811 will be coordinated as applicable before excavation.</p>
+                <p><a class="text-link" href="/excavation">Excavation page</a></p>
               </div>
             </article>
             <article class="service-card" id="grading">
@@ -2387,6 +2657,7 @@ p {
                 <p class="num">02</p>
                 <h2>Grading</h2>
                 <p>Croatan Land Services specializes in grading, including gravel driveway grading.</p>
+                <p><a class="text-link" href="/grading">Grading page</a></p>
               </div>
             </article>
             <article class="service-card" id="land-clearing">
@@ -2398,6 +2669,7 @@ p {
                 <p class="num">03</p>
                 <h2>Land Clearing</h2>
                 <p>Croatan Land Services specializes in land clearing, from small residential projects to larger land clearing and site preparation projects.</p>
+                <p><a class="text-link" href="/land-clearing">Land Clearing page</a></p>
               </div>
             </article>
             <article class="service-card" id="tree-removal">
@@ -2409,6 +2681,7 @@ p {
                 <p class="num">04</p>
                 <h2>Tree Removal</h2>
                 <p>Croatan Land Services specializes in tree removal. Stump grinding or complete stump removal can be included in your estimate upon request.</p>
+                <p><a class="text-link" href="/tree-removal">Tree Removal page</a></p>
               </div>
             </article>
             <article class="service-card" id="stump-grinding">
@@ -2416,6 +2689,7 @@ p {
                 <p class="num">05</p>
                 <h2>Stump Grinding</h2>
                 <p>Stump grinding or complete stump removal can be included in your estimate upon request.</p>
+                <p><a class="text-link" href="/stump-grinding">Stump Grinding page</a></p>
               </div>
             </article>
             <article class="service-card" id="demolition">
@@ -2427,6 +2701,7 @@ p {
                 <p class="num">06</p>
                 <h2>Demolition</h2>
                 <p>Croatan Land Services specializes in demolition and concrete removal, from small residential projects to larger demolition projects.</p>
+                <p><a class="text-link" href="/demolition">Demolition page</a></p>
               </div>
             </article>
             <article class="service-card" id="gravel-driveways">
@@ -2438,6 +2713,7 @@ p {
                 <p class="num">07</p>
                 <h2>Gravel Driveways</h2>
                 <p>We offer gravel driveway restoration, grading, resurfacing and improvements to address potholes, rutting, uneven surfaces and drainage concerns.</p>
+                <p><a class="text-link" href="/gravel-driveways">Gravel Driveways page</a></p>
               </div>
             </article>
             <article class="service-card" id="debris-removal">
@@ -2445,6 +2721,7 @@ p {
                 <p class="num">08</p>
                 <h2>Debris Removal</h2>
                 <p>We offer debris removal, hauling, disposal and site cleanup. These services can be incorporated into your project estimate.</p>
+                <p><a class="text-link" href="/debris-removal">Debris Removal page</a></p>
               </div>
             </article>
             <article class="service-card" id="site-preparation">
@@ -2452,6 +2729,7 @@ p {
                 <p class="num">09</p>
                 <h2>Site Preparation</h2>
                 <p>Croatan Land Services provides general site preparation, from small residential projects to larger site preparation and commercial projects.</p>
+                <p><a class="text-link" href="/site-preparation">Site Preparation page</a></p>
               </div>
             </article>
           </div>
@@ -2462,31 +2740,31 @@ p {
               <h2>Job photos from recent projects</h2>
               <p class="lede recent-work-lede">These photos show grading, land clearing, tree removal, gravel driveways, and concrete driveway removal.</p>
             </div>
-            <div class="pair-grid">
-              <article class="pair-card">
+            <div class="ba-grid">
+              <article class="ba" data-ba>
                 <h3>Oceanfront concrete driveway removal on the Outer Banks</h3>
-                <div class="pair-photos">
-                  <figure>
-                    <img src="/images/jobs/hero-800.webp" srcset="/images/jobs/hero-800.webp 800w, /images/jobs/hero-1200.webp 1200w, /images/jobs/hero-1920.webp 1920w" sizes="(max-width: 720px) 100vw, 25vw" alt="Compact track loader with a breaker on an oceanfront concrete driveway during removal on the Outer Banks" width="1920" height="1080" loading="lazy" decoding="async">
-                    <figcaption>Before: concrete driveway during removal</figcaption>
-                  </figure>
-                  <figure>
-                    <img src="/images/jobs/sand-before-640.webp" srcset="/images/jobs/sand-before-640.webp 640w, /images/jobs/sand-before-800.webp 800w, /images/jobs/sand-before-960.webp 960w, /images/jobs/sand-before-1400.webp 1400w" sizes="(max-width: 720px) 100vw, 25vw" alt="Oceanfront property after the concrete driveway was torn out and removed" width="1400" height="1050" loading="lazy" decoding="async">
-                    <figcaption>After: concrete driveway torn out and removed</figcaption>
-                  </figure>
+                <div class="ba-frame">
+                  <img class="ba-after" src="/images/jobs/sand-before-640.webp" srcset="/images/jobs/sand-before-640.webp 640w, /images/jobs/sand-before-800.webp 800w, /images/jobs/sand-before-960.webp 960w, /images/jobs/sand-before-1400.webp 1400w" sizes="(max-width: 720px) 100vw, 50vw" alt="Oceanfront property after the concrete driveway was torn out and removed" width="1400" height="1050" loading="lazy" decoding="async">
+                  <div class="ba-clip">
+                    <img src="/images/jobs/hero-800.webp" srcset="/images/jobs/hero-800.webp 800w, /images/jobs/hero-1200.webp 1200w, /images/jobs/hero-1920.webp 1920w" sizes="(max-width: 720px) 100vw, 50vw" alt="Compact track loader with a breaker on an oceanfront concrete driveway during removal on the Outer Banks" width="1920" height="1080" loading="lazy" decoding="async">
+                  </div>
+                  <span class="ba-tag ba-tag-before">Before</span>
+                  <span class="ba-tag ba-tag-after">After</span>
+                  <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare the oceanfront concrete driveway before and after removal">
+                  <span class="ba-handle" aria-hidden="true"></span>
                 </div>
               </article>
-              <article class="pair-card">
+              <article class="ba" data-ba>
                 <h3>Wooded lot clearing and grading</h3>
-                <div class="pair-photos">
-                  <figure>
-                    <img src="/images/jobs/lot-before-b-640.webp" srcset="/images/jobs/lot-before-b-640.webp 640w, /images/jobs/lot-before-b-800.webp 800w, /images/jobs/lot-before-b-960.webp 960w, /images/jobs/lot-before-b-1400.webp 1400w" sizes="(max-width: 720px) 100vw, 25vw" alt="Wooded lot covered in pine straw and overgrowth before clearing" width="1400" height="1866" loading="lazy" decoding="async">
-                    <figcaption>Before: pine straw and overgrowth</figcaption>
-                  </figure>
-                  <figure>
-                    <img src="/images/jobs/grading-640.webp" srcset="/images/jobs/grading-640.webp 640w, /images/jobs/grading-800.webp 800w, /images/jobs/grading-960.webp 960w, /images/jobs/grading-1400.webp 1400w" sizes="(max-width: 720px) 100vw, 25vw" alt="Wooded lot after clearing and grading, with track marks in the sandy soil" width="1400" height="1050" loading="lazy" decoding="async">
-                    <figcaption>After: lot cleared and graded</figcaption>
-                  </figure>
+                <div class="ba-frame">
+                  <img class="ba-after" src="/images/jobs/grading-640.webp" srcset="/images/jobs/grading-640.webp 640w, /images/jobs/grading-800.webp 800w, /images/jobs/grading-960.webp 960w, /images/jobs/grading-1400.webp 1400w" sizes="(max-width: 720px) 100vw, 50vw" alt="Wooded lot after clearing and grading, with track marks in the sandy soil" width="1400" height="1050" loading="lazy" decoding="async">
+                  <div class="ba-clip">
+                    <img src="/images/jobs/lot-before-b-640.webp" srcset="/images/jobs/lot-before-b-640.webp 640w, /images/jobs/lot-before-b-800.webp 800w, /images/jobs/lot-before-b-960.webp 960w, /images/jobs/lot-before-b-1400.webp 1400w" sizes="(max-width: 720px) 100vw, 50vw" alt="Wooded lot covered in pine straw and overgrowth before clearing" width="1400" height="1866" loading="lazy" decoding="async">
+                  </div>
+                  <span class="ba-tag ba-tag-before">Before</span>
+                  <span class="ba-tag ba-tag-after">After</span>
+                  <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare the wooded lot before and after clearing and grading">
+                  <span class="ba-handle" aria-hidden="true"></span>
                 </div>
               </article>
             </div>
@@ -2518,7 +2796,15 @@ p {
           <div class="home-actions">
             <a class="btn btn-tan btn-lg" href="/estimate" data-tab="estimate">Request an Estimate</a>
             <a class="btn btn-ink btn-lg" href="tel:+12522022264">Call (252) 202-2264</a>
+            <a class="btn btn-ink btn-lg" href="sms:+12522022264">Text Tyler</a>
           </div>
+          <ul class="trust-strip" aria-label="Company details">
+            <li>Veteran-owned</li>
+            <li>Fully insured</li>
+            <li><span data-review-summary>5.0 on Google</span></li>
+            <li>25% deposit / 75% on completion</li>
+            <li>Cash, checks and cards accepted</li>
+          </ul>
           <p class="related-links"><a href="/service-area" data-tab="area">Service area</a> · <a href="/faq" data-tab="faq">FAQ</a> · <a href="/estimate" data-tab="estimate">Estimate</a></p>
         </div>
       </section>
@@ -2555,9 +2841,24 @@ p {
         </ul>
       </div>
       <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="/excavation">Excavation</a></li>
+          <li><a href="/grading">Grading</a></li>
+          <li><a href="/land-clearing">Land Clearing</a></li>
+          <li><a href="/tree-removal">Tree Removal</a></li>
+          <li><a href="/stump-grinding">Stump Grinding</a></li>
+          <li><a href="/demolition">Demolition</a></li>
+          <li><a href="/gravel-driveways">Gravel Driveways</a></li>
+          <li><a href="/debris-removal">Debris Removal</a></li>
+          <li><a href="/site-preparation">Site Preparation</a></li>
+        </ul>
+      </div>
+      <div>
         <h2>Contact</h2>
         <ul>
           <li><a href="tel:+12522022264">(252) 202-2264</a></li>
+          <li><a href="sms:+12522022264">Text Tyler</a></li>
           <li><a href="mailto:croatanlandservices@hotmail.com">croatanlandservices@hotmail.com</a></li>
           <li>Tyler Smith, Owner</li>
           <li>Currituck County, North Carolina</li>
@@ -2571,7 +2872,8 @@ p {
   </footer>
 
   <div class="mobile-bar">
-    <a href="tel:+12522022264">Call (252) 202-2264</a>
+    <a href="tel:+12522022264">Call</a>
+    <a href="sms:+12522022264">Text Tyler</a>
     <a href="/estimate" data-tab="estimate">Estimate</a>
   </div>
 
@@ -2581,6 +2883,6 @@ p {
     </style>
   </noscript>
 
-  <script src="/script.js?v=141b1d2" defer></script>
+  <script src="/script.js?v=6a638ad" defer></script>
 </body>
 </html>
