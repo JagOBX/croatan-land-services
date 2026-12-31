@@ -683,12 +683,40 @@
       });
     }
 
+    function fitViewport() {
+      if (!viewport || !visible.length) return;
+      var width = viewport.clientWidth;
+      if (!width) return;
+      var probe = document.createElement("div");
+      probe.setAttribute("aria-hidden", "true");
+      probe.style.position = "absolute";
+      probe.style.left = "-10000px";
+      probe.style.top = "0";
+      probe.style.width = width + "px";
+      probe.style.visibility = "hidden";
+      probe.style.pointerEvents = "none";
+      document.body.appendChild(probe);
+      var maxHeight = 0;
+      visible.forEach(function (review) {
+        var slide = slideMarkup(review);
+        probe.appendChild(slide);
+        maxHeight = Math.max(maxHeight, Math.ceil(slide.getBoundingClientRect().height));
+        probe.removeChild(slide);
+      });
+      document.body.removeChild(probe);
+      if (!maxHeight) return;
+      var styles = window.getComputedStyle(viewport);
+      var extra = (parseFloat(styles.borderTopWidth) || 0) + (parseFloat(styles.borderBottomWidth) || 0);
+      viewport.style.minHeight = (maxHeight + extra) + "px";
+    }
+
     function paint(review) {
       viewport.textContent = "";
       viewport.appendChild(slideMarkup(review));
       Array.prototype.forEach.call(dots.children, function (button, dotIndex) {
         button.setAttribute("aria-current", dotIndex === index ? "true" : "false");
       });
+      fitViewport();
     }
 
     function show(nextIndex) {
@@ -781,6 +809,10 @@
     if (reduceMotion.addEventListener) {
       reduceMotion.addEventListener("change", restart);
     }
+    window.addEventListener("resize", fitViewport);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fitViewport);
+    }
 
     function replaceReviews(nextReviews) {
       var nextVisible = usableReviews(nextReviews);
@@ -790,6 +822,7 @@
       carousel.hidden = false;
       renderDots();
       paint(visible[0]);
+      fitViewport();
       restart();
     }
 
