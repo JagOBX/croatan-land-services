@@ -307,7 +307,7 @@ function trustStrip() {
 function ctaBlock() {
   return `<div class="home-actions">
             <a class="btn btn-tan btn-lg" href="/estimate">Request an Estimate</a>
-            <a class="btn btn-ink btn-lg" href="tel:+12522022264" aria-label="Call or text (252) 202-2264">Call or Text</a>
+            <a class="btn btn-ink btn-lg" href="tel:+12522022264" aria-label="Call or text (252) 202-2264">Call or Text <span class="call-number">(252) 202-2264</span></a>
           </div>
           ${trustStrip()}`;
 }
