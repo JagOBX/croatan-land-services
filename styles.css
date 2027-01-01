@@ -309,7 +309,7 @@ p {
 
 .brand-badge img {
   display: block;
-  height: 74px;
+  height: 107px;
   width: auto;
 }
 
@@ -1935,7 +1935,7 @@ a.btn[href^="tel:"] {
   }
 
   .brand-badge img {
-    height: 56px;
+    height: 81px;
   }
 
   .header-actions {

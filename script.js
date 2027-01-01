@@ -30,7 +30,7 @@
     "/estimate": "estimate"
   };
   var titles = {
-    home: "Excavation, Grading & Land Clearing | Croatan Land Services",
+    home: "Tree Removal, Grading, Land Clearing & Demolition | Croatan Land Services",
     services: "Excavation, Demolition & Site Work | Croatan Land Services",
     about: "About Tyler Smith | Croatan Land Services",
     area: "Service Area in NC and Virginia | Croatan Land Services",
@@ -38,7 +38,7 @@
     estimate: "Request a Land Services Estimate | Croatan Land Services"
   };
   var descriptions = {
-    home: "Veteran-owned and insured excavation, grading, land clearing, tree removal, and demolition from Croatan Land Services. Call (252) 202-2264.",
+    home: "Veteran-owned and insured tree removal, grading, land clearing, and demolition from Croatan Land Services. Call (252) 202-2264.",
     services: "Excavation, grading, land clearing, tree removal, stump grinding, demolition, gravel driveways, debris removal, and site preparation.",
     about: "Croatan Land Services LLC is a locally owned, veteran-owned and insured land services company based in Currituck County, owned by Tyler Smith.",
     area: "Croatan Land Services serves Currituck County, the Outer Banks, northeastern North Carolina, and portions of southeastern Virginia.",

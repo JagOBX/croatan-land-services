@@ -134,8 +134,8 @@ const pages = [
     view: "home",
     dir: "",
     path: "/",
-    title: "Excavation, Grading & Land Clearing | Croatan Land Services",
-    description: "Veteran-owned and insured excavation, grading, land clearing, tree removal, and demolition from Croatan Land Services. Call (252) 202-2264.",
+    title: "Tree Removal, Grading, Land Clearing & Demolition | Croatan Land Services",
+    description: "Veteran-owned and insured tree removal, grading, land clearing, and demolition from Croatan Land Services. Call (252) 202-2264.",
   },
   {
     view: "services",
