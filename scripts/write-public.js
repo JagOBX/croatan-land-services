@@ -20,6 +20,7 @@ const files = [
   "robots.txt",
   "sitemap.xml",
   "llms.txt",
+  "27b96a974630afab756679d1d8f89a83.txt",
   "404.html",
   "reviews.json",
   "CREDITS.md",
