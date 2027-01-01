@@ -44,7 +44,7 @@ const services = [
     copy: [
       "Croatan Land Services specializes in grading, including gravel driveway grading.",
     ],
-    photo: jobPhoto("loader-beach-house", "Compact track loader parked beside a yellow raised beach house after grading", 1400, 1050),
+    photo: jobPhoto("loader-beach-house", "Driveway cleared of sand beside a raised beach house in the Outer Banks", 1400, 1050),
     faqs: ["gravel", "estimates", "cost", "deposit", "start"],
   },
   {
