@@ -248,6 +248,57 @@
     window.dataLayer.push(payload);
   }
 
+  var adsId = "AW-18379118258";
+  var adsTagRequested = false;
+
+  function ensureGtag() {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== "function") {
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+    }
+  }
+
+  function adsConfigLoaded() {
+    var gtm = window.google_tag_manager;
+    if (gtm && (gtm[adsId] || gtm.ads_pageview)) return true;
+    var scripts = document.getElementsByTagName("script");
+    for (var i = 0; i < scripts.length; i++) {
+      if ((scripts[i].src || "").indexOf(adsId) !== -1) return true;
+    }
+    if (window.performance && performance.getEntriesByType) {
+      var entries = performance.getEntriesByType("resource");
+      for (var j = 0; j < entries.length; j++) {
+        if ((entries[j].name || "").indexOf("18379118258") !== -1) return true;
+      }
+    }
+    return false;
+  }
+
+  function ensureAdsTag() {
+    ensureGtag();
+    if (adsTagRequested || adsConfigLoaded()) {
+      adsTagRequested = true;
+      return;
+    }
+    adsTagRequested = true;
+    var tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + adsId;
+    document.head.appendChild(tag);
+    window.gtag("js", new Date());
+    window.gtag("config", adsId, { send_page_view: false });
+  }
+
+  function trackAdsConversion(label) {
+    ensureAdsTag();
+    window.gtag("event", "conversion", {
+      send_to: adsId + "/" + label,
+      transport_type: "beacon"
+    });
+  }
+
   document.addEventListener("click", function (event) {
     var link = event.target.closest("a[href]");
     if (!link) return;
@@ -266,10 +317,12 @@
         phone_number: "+12522022264",
         click_location: clickLocation(link)
       });
+      trackAdsConversion("nZHSCNu36todELKt7LtE");
       return;
     }
     if (href.indexOf("mailto:") === 0) {
       pushDataLayer({ event: "email_click" });
+      trackAdsConversion("mbC2CN636todELKt7LtE");
     }
   });
 
